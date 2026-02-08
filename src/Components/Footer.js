@@ -6,12 +6,26 @@ import {
   FaGoogle,
   FaTimes,
   FaCommentDots,
+  FaEnvelope,
+  FaHome,
+  FaStar,
+  FaChevronUp,
 } from "react-icons/fa";
-import Logo from "../Assests/erastuslogo.png";
+
+// Logo Options - Choose ONE of these:
+// Option 1: Local logo file (recommended - place your logo in src/assets)
+import Logo from "../Assests/logo.jpg";
+
+// Option 2: Use a placeholder logo with luxury design
+// const LogoImage = "https://i.ibb.co/8z1yW0t/luxury-logo.png";
+
+// Option 3: Text-based logo
+// const LogoImage = null; // We'll use text instead
 
 function Footer() {
   const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
   const [buttonPulse, setButtonPulse] = useState(true);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Toggle pulse animation every 5 seconds
   useEffect(() => {
@@ -21,6 +35,20 @@ function Footer() {
 
     return () => clearInterval(interval);
   }, []);
+
+  // Handle scroll to show back-to-top button
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 500);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Scroll to top function
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // Prevent body scrolling when modal is open
   useEffect(() => {
@@ -35,10 +63,9 @@ function Footer() {
     };
   }, [showWhatsAppModal]);
 
-  // ✅ FIXED: Direct WhatsApp connection to 0715657800
+  // ✅ Direct WhatsApp connection
   const handleWhatsAppClick = () => {
-    // Format the phone number properly for WhatsApp
-    const phoneNumber = "254715657800"; // WhatsApp requires 254 format without leading 0
+    const phoneNumber = "25472748";
     const whatsappUrl = `https://wa.me/${phoneNumber}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
@@ -49,15 +76,52 @@ function Footer() {
 
   const handleEmailClick = () => {
     window.location.href =
-      "mailto:erastusngamau90@gmail.com?subject=Forex%20Trading%20Inquiry&body=Hello%20ErastusFX,%20I%20would%20like%20to%20inquire%20about%20your%20forex%20trading%20services.";
+      "mailto:erastusngamau90@gmail.com?subject=Booking%20Inquiry&body=Hello%20Racha%20Homes,%20I%20would%20like%20to%20inquire%20about%20your%20luxury%20homes.";
+  };
+
+  // Logo fallback function
+  const handleLogoError = (e) => {
+    e.target.onerror = null;
+    // Create a beautiful text-based logo as fallback
+    e.target.style.display = "none";
+    const parent = e.target.parentElement;
+    const fallbackLogo = document.createElement("div");
+    fallbackLogo.className = "fallback-logo";
+    fallbackLogo.innerHTML = `
+      <div class="flex flex-col items-center justify-center w-full h-full">
+        <span class="text-2xl font-bold bg-gradient-to-r from-gold to-yellow-300 bg-clip-text text-transparent">RACHA</span>
+        <span class="text-lg font-semibold text-white">HOMES</span>
+        <div class="flex mt-1">
+          <span class="text-yellow-400 text-xs mx-0.5">★</span>
+          <span class="text-yellow-400 text-xs mx-0.5">★</span>
+          <span class="text-yellow-400 text-xs mx-0.5">★</span>
+          <span class="text-yellow-400 text-xs mx-0.5">★</span>
+          <span class="text-yellow-400 text-xs mx-0.5">★</span>
+        </div>
+      </div>
+    `;
+    parent.appendChild(fallbackLogo);
   };
 
   return (
     <>
+      {/* Scroll to Top Button */}
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-32 right-8 z-40 w-12 h-12 bg-gradient-to-br from-gold via-yellow-500 to-amber-600 rounded-full flex items-center justify-center shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-110 group"
+          aria-label="Scroll to top"
+        >
+          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/20 to-transparent"></div>
+          <FaChevronUp className="w-5 h-5 text-gray-900 font-bold" />
+          <div className="absolute -inset-1 bg-gradient-to-br from-gold to-yellow-500 rounded-full blur-md opacity-20 group-hover:opacity-30 transition-opacity"></div>
+        </button>
+      )}
+
       {/* Floating WhatsApp Button */}
       <div className="fixed bottom-8 right-8 z-50">
         <button
-          onClick={handleWhatsAppClick} // ✅ Direct WhatsApp connection
+          onClick={handleWhatsAppClick}
           className="relative group"
           aria-label="Chat on WhatsApp"
         >
@@ -73,14 +137,14 @@ function Footer() {
             {/* Inner shine effect */}
             <div className="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent rounded-full"></div>
 
-            {/* WhatsApp icon - Perfect size */}
+            {/* WhatsApp icon */}
             <div className="relative z-10">
               <FaWhatsapp className="w-10 h-10 text-white drop-shadow-md" />
             </div>
 
             {/* Subtle message indicator */}
-            <div className="absolute -top-1 -right-1 w-8 h-8 bg-gradient-to-r from-yellow-400 to-amber-500 rounded-full flex items-center justify-center shadow-lg animate-float border border-white">
-              <FaCommentDots className="w-4 h-4 text-gray-800" />
+            <div className="absolute -top-1 -right-1 w-8 h-8 bg-gradient-to-r from-gold to-amber-500 rounded-full flex items-center justify-center shadow-lg animate-float border-2 border-white">
+              <FaCommentDots className="w-4 h-4 text-gray-900" />
             </div>
 
             {/* Elegant ring animation */}
@@ -94,7 +158,7 @@ function Footer() {
               Chat Now
             </span>
             <p className="text-xs text-gray-300 mt-1">
-              Click to open WhatsApp directly
+              Direct WhatsApp Connection
             </p>
             <div className="absolute top-1/2 right-0 transform translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-gray-800 rotate-45 border-r border-b border-gray-700"></div>
           </div>
@@ -173,25 +237,25 @@ function Footer() {
                         <p className="text-blue-300 text-sm font-semibold">
                           Call
                         </p>
-                        <p className="text-white">0715657800</p>
+                        <p className="text-white">0727484317</p>
                       </div>
                     </div>
                   </div>
 
                   <div
                     onClick={handleEmailClick}
-                    className="bg-gradient-to-br from-red-900/20 to-red-800/10 rounded-lg p-4 hover:from-red-900/30 hover:to-red-800/20 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 border border-red-800/20 group"
+                    className="bg-gradient-to-br from-gold/20 to-yellow-600/10 rounded-lg p-4 hover:from-gold/30 hover:to-yellow-600/20 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 border border-yellow-800/20 group"
                   >
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <FaGoogle className="w-5 h-5 text-white" />
+                      <div className="w-10 h-10 bg-gradient-to-r from-gold to-yellow-500 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <FaEnvelope className="w-5 h-5 text-gray-900" />
                       </div>
                       <div>
-                        <p className="text-red-300 text-sm font-semibold">
+                        <p className="text-yellow-300 text-sm font-semibold">
                           Email
                         </p>
                         <p className="text-white text-xs break-words max-w-[120px]">
-                          erastusngamau90@gmail.com
+                        rachahome@gmail.com
                         </p>
                       </div>
                     </div>
@@ -222,163 +286,183 @@ function Footer() {
       )}
 
       {/* Footer Component */}
-      <footer className="w-full bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white">
-        {/* Upper section with contact info */}
-        <div className="max-w-7xl mx-auto px-4 py-16 w-full">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
-            {/* Logo */}
-            <div className="w-full lg:w-auto flex justify-center lg:justify-start">
-              <div className="relative group">
-                {/* Subtle glow effect */}
-                <div className="absolute -inset-3 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full blur-md opacity-10 group-hover:opacity-20 transition-opacity duration-500"></div>
+      <footer className="w-full bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white relative overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold to-transparent opacity-30"></div>
+        
+        {/* Luxury pattern overlay - Fixed SVG */}
+        <div className="absolute inset-0 opacity-[0.02]" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E")`,
+          backgroundSize: '100px 100px'
+        }}></div>
 
-                {/* Logo container */}
-                <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 p-[2px] rounded-full">
-                  <div className="bg-gray-900 rounded-full p-2">
-                    <img
-                      src={Logo}
-                      alt="ErastusFX Logo"
-                      className="w-32 h-32 sm:w-36 sm:h-36 object-cover cursor-pointer transition-all duration-500 
-                               group-hover:scale-105 group-hover:rotate-2 
-                               rounded-full border-2 border-gray-800 shadow-lg"
-                    />
+        {/* Upper section with contact info */}
+        <div className="max-w-7xl mx-auto px-4 py-16 w-full relative z-10">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-12">
+            {/* Logo Section - Enhanced with luxury styling */}
+            <div className="w-full lg:w-auto flex justify-center lg:justify-start">
+              <div className="relative group transform transition-all duration-700 hover:scale-105">
+                {/* Outer glow */}
+                <div className="absolute -inset-4 bg-gradient-to-r from-gold via-yellow-500 to-amber-500 rounded-full blur-xl opacity-10 group-hover:opacity-20 transition-opacity duration-700"></div>
+                
+                {/* Luxury badge border */}
+                <div className="absolute -inset-1 bg-gradient-to-br from-gold via-yellow-500 to-amber-600 rounded-full animate-spin-slow opacity-80"></div>
+                
+                {/* Main logo container */}
+                <div className="relative bg-gradient-to-br from-gold via-yellow-400 to-amber-500 p-[3px] rounded-2xl shadow-2xl">
+                  <div className="bg-gray-900 rounded-2xl p-4 overflow-hidden">
+                    {Logo? (
+                      <img
+                        src={Logo}
+                        alt="Racha Homes Luxury Logo"
+                        className="w-36 h-36 sm:w-40 sm:h-40 object-contain cursor-pointer transition-all duration-700 
+                                 group-hover:scale-110 group-hover:rotate-3 
+                                 rounded-xl shadow-inner"
+                        onError={handleLogoError}
+                      />
+                    ) : (
+                      <div className="w-36 h-36 sm:w-40 sm:h-40 flex flex-col items-center justify-center p-4">
+                        <FaHome className="w-16 h-16 text-gold mb-2" />
+                        <span className="text-xl font-bold bg-gradient-to-r from-gold to-yellow-300 bg-clip-text text-transparent">RACHA</span>
+                        <span className="text-lg font-semibold text-white">HOMES</span>
+                        <div className="flex mt-2">
+                          {[...Array(5)].map((_, i) => (
+                            <FaStar key={i} className="w-3 h-3 text-yellow-400 mx-0.5" />
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* Subtle trading badges */}
-                <div className="absolute -top-3 -right-3 w-10 h-10 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg animate-float-slow border-2 border-gray-800">
-                  <span className="text-xs font-bold text-gray-800">FX</span>
+                {/* Decorative elements */}
+                <div className="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full flex items-center justify-center shadow-xl animate-float-slow border-2 border-gray-900">
+                  <span className="text-sm font-bold text-gray-900">✨</span>
                 </div>
-                <div className="absolute -bottom-3 -left-3 w-8 h-8 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full flex items-center justify-center shadow-lg animate-float-reverse border-2 border-gray-800">
-                  <span className="text-xs font-bold text-gray-800">💰</span>
+                <div className="absolute -bottom-4 -left-4 w-10 h-10 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full flex items-center justify-center shadow-xl animate-float-reverse border-2 border-gray-900">
+                  <span className="text-xs font-bold text-gray-900">🏠</span>
                 </div>
               </div>
             </div>
 
             {/* Contact Info Grid */}
             <div className="w-full lg:w-2/3">
-              <div className="text-center mb-10">
-                <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                  Connect With Us
+              <div className="text-center mb-12">
+                <h2 className="text-2xl sm:text-4xl font-bold text-white mb-4 relative inline-block">
+                  <span className="relative z-10 bg-gradient-to-r from-gold via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+                    Experience Luxury Living
+                  </span>
+                  <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-gold to-amber-500 rounded-full"></div>
                 </h2>
-                <p className="text-gray-300">
-                  Reach out for trading guidance, mentorship, or inquiries
+                <p className="text-gray-300 text-lg max-w-2xl mx-auto leading-relaxed">
+                  Luxury Racha Homes crafted to make you feel at home while enjoying refreshing, 
+                  welcoming environments. Book with us and experience exceptional hospitality.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {/* Phone Card */}
                 <div
                   onClick={handleCallClick}
-                  className="flex flex-col items-center text-center p-5 bg-gradient-to-br from-gray-800/50 to-gray-900/30 rounded-xl hover:from-gray-800 hover:to-gray-900 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-gray-700/30 group"
+                  className="relative group transform transition-all duration-500 hover:-translate-y-2"
                 >
-                  <div className="relative mb-4">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full blur opacity-10 group-hover:opacity-20"></div>
-                    <div className="relative w-14 h-14 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center shadow-md">
-                      <FaPhone className="w-6 h-6 text-white group-hover:animate-bounce" />
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
+                  <div className="relative bg-gradient-to-br from-gray-800/90 to-gray-900/80 rounded-2xl p-6 border border-gray-700/50 hover:border-blue-500/50 transition-colors cursor-pointer">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="relative mb-4">
+                        <div className="absolute -inset-3 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full blur opacity-20"></div>
+                        <div className="relative w-16 h-16 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full flex items-center justify-center shadow-lg">
+                          <FaPhone className="w-7 h-7 text-white group-hover:animate-bounce" />
+                        </div>
+                      </div>
+                      <h3 className="font-bold text-xl text-white mb-2">Direct Call</h3>
+                      <p className="text-blue-300 text-lg font-semibold mb-3">0727484317</p>
+                      <p className="text-gray-400 text-sm">Instant connection for inquiries</p>
                     </div>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-semibold text-lg text-white mb-2">
-                      Direct Call
-                    </span>
-                    <span className="text-blue-300 font-medium">
-                      0715657800
-                    </span>
-                    <span className="text-gray-400 text-xs mt-2">
-                      Tap for instant connection
-                    </span>
                   </div>
                 </div>
 
-                {/* Email Card - FIXED: Email stays within box */}
+                {/* Email Card */}
                 <div
                   onClick={handleEmailClick}
-                  className="flex flex-col items-center text-center p-5 bg-gradient-to-br from-gray-800/50 to-gray-900/30 rounded-xl hover:from-gray-800 hover:to-gray-900 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-gray-700/30 group"
+                  className="relative group transform transition-all duration-500 hover:-translate-y-2"
                 >
-                  <div className="relative mb-4">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-red-500 to-red-600 rounded-full blur opacity-10 group-hover:opacity-20"></div>
-                    <div className="relative w-14 h-14 bg-gradient-to-r from-red-500 to-red-600 rounded-full flex items-center justify-center shadow-md">
-                      <FaGoogle className="w-6 h-6 text-white group-hover:animate-pulse" />
-                    </div>
-                  </div>
-                  <div className="flex flex-col w-full">
-                    <span className="font-semibold text-lg text-white mb-2">
-                      Email Us
-                    </span>
-                    <div className="w-full px-2">
-                      <p className="text-red-300 text-sm font-medium break-all overflow-hidden text-ellipsis max-h-[3rem] line-clamp-2">
-                        erastusngamau90@gmail.com
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-gold to-amber-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
+                  <div className="relative bg-gradient-to-br from-gray-800/90 to-gray-900/80 rounded-2xl p-6 border border-gray-700/50 hover:border-gold/50 transition-colors cursor-pointer">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="relative mb-4">
+                        <div className="absolute -inset-3 bg-gradient-to-r from-gold to-amber-500 rounded-full blur opacity-20"></div>
+                        <div className="relative w-16 h-16 bg-gradient-to-r from-gold to-amber-500 rounded-full flex items-center justify-center shadow-lg">
+                          <FaEnvelope className="w-7 h-7 text-gray-900" />
+                        </div>
+                      </div>
+                      <h3 className="font-bold text-xl text-white mb-2">Email Us</h3>
+                      <p className="text-yellow-300 text-sm font-medium break-all mb-3 line-clamp-2">
+                        rachahome@gmail.com
                       </p>
+                      <p className="text-gray-400 text-sm">Detailed responses within hours</p>
                     </div>
-                    <span className="text-gray-400 text-xs mt-2">
-                      Get detailed responses
-                    </span>
                   </div>
                 </div>
 
                 {/* Location Card */}
-                <div className="flex flex-col items-center text-center p-5 bg-gradient-to-br from-gray-800/50 to-gray-900/30 rounded-xl hover:from-gray-800 hover:to-gray-900 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-gray-700/30 group">
-                  <div className="relative mb-4">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full blur opacity-10 group-hover:opacity-20"></div>
-                    <div className="relative w-14 h-14 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full flex items-center justify-center shadow-md">
-                      <FaMapMarkerAlt className="w-6 h-6 text-white group-hover:animate-spin-slow" />
+                <div className="relative group transform transition-all duration-500 hover:-translate-y-2">
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
+                  <div className="relative bg-gradient-to-br from-gray-800/90 to-gray-900/80 rounded-2xl p-6 border border-gray-700/50 hover:border-purple-500/50 transition-colors">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="relative mb-4">
+                        <div className="absolute -inset-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full blur opacity-20"></div>
+                        <div className="relative w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg">
+                          <FaMapMarkerAlt className="w-7 h-7 text-white group-hover:animate-spin-slow" />
+                        </div>
+                      </div>
+                      <h3 className="font-bold text-xl text-white mb-2">Our Location</h3>
+                      <p className="text-purple-300 text-lg font-semibold mb-3">Mombasa, Kenya</p>
+                      <p className="text-gray-400 text-sm">Luxury Homes Headquarters</p>
                     </div>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-semibold text-lg text-white mb-2">
-                      Our Location
-                    </span>
-                    <span className="text-purple-300 font-medium">
-                      Nairobi, Kenya
-                    </span>
-                    <span className="text-gray-400 text-xs mt-2">
-                      Forex Trading Headquarters
-                    </span>
                   </div>
                 </div>
 
-                {/* WhatsApp Card - Fixed direct connection */}
+                {/* WhatsApp Card */}
                 <div
-                  onClick={handleWhatsAppClick} // ✅ Direct WhatsApp connection
-                  className="flex flex-col items-center text-center p-5 bg-gradient-to-br from-gray-800/50 to-gray-900/30 rounded-xl hover:from-gray-800 hover:to-gray-900 cursor-pointer transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg border border-gray-700/30 group"
+                  onClick={handleWhatsAppClick}
+                  className="relative group transform transition-all duration-500 hover:-translate-y-2"
                 >
-                  <div className="relative mb-4">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full blur opacity-10 group-hover:opacity-20"></div>
-                    <div className="relative w-14 h-14 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center shadow-md">
-                      <FaWhatsapp className="w-6 h-6 text-white group-hover:animate-bounce" />
+                  <div className="absolute -inset-0.5 bg-gradient-to-r from-green-500 to-emerald-400 rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-500"></div>
+                  <div className="relative bg-gradient-to-br from-gray-800/90 to-gray-900/80 rounded-2xl p-6 border border-gray-700/50 hover:border-green-500/50 transition-colors cursor-pointer">
+                    <div className="flex flex-col items-center text-center">
+                      <div className="relative mb-4">
+                        <div className="absolute -inset-3 bg-gradient-to-r from-green-500 to-emerald-400 rounded-full blur opacity-20"></div>
+                        <div className="relative w-16 h-16 bg-gradient-to-r from-green-500 to-emerald-400 rounded-full flex items-center justify-center shadow-lg">
+                          <FaWhatsapp className="w-7 h-7 text-white group-hover:animate-bounce" />
+                        </div>
+                      </div>
+                      <h3 className="font-bold text-xl text-white mb-2">WhatsApp</h3>
+                      <p className="text-green-300 text-lg font-semibold mb-3">0727484317</p>
+                      <p className="text-gray-400 text-sm">✅ Direct chat with manager</p>
                     </div>
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="font-semibold text-lg text-white mb-2">
-                      WhatsApp
-                    </span>
-                    <span className="text-green-300 font-medium">
-                      0715657800
-                    </span>
-                    <span className="text-gray-400 text-xs mt-2">
-                      ✅ Direct WhatsApp connection
-                    </span>
                   </div>
                 </div>
               </div>
 
               {/* Quick Action Buttons */}
-              <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
                 <button
-                  onClick={handleWhatsAppClick} // ✅ Direct WhatsApp connection
-                  className="flex items-center justify-center space-x-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold py-3 px-6 rounded-full hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg group"
+                  onClick={handleWhatsAppClick}
+                  className="group relative flex items-center justify-center space-x-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold py-4 px-8 rounded-full hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-2xl overflow-hidden"
                 >
-                  <FaWhatsapp className="w-5 h-5 group-hover:animate-wiggle" />
-                  <span>WhatsApp Direct</span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent transform -skew-x-12 group-hover:translate-x-48 transition-transform duration-1000"></div>
+                  <FaWhatsapp className="w-6 h-6 relative z-10 group-hover:animate-wiggle" />
+                  <span className="relative z-10">WhatsApp Direct</span>
                 </button>
 
                 <button
                   onClick={handleCallClick}
-                  className="flex items-center justify-center space-x-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white font-semibold py-3 px-6 rounded-full hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg group"
+                  className="group relative flex items-center justify-center space-x-3 bg-gradient-to-r from-blue-500 to-cyan-600 text-white font-bold py-4 px-8 rounded-full hover:from-blue-600 hover:to-cyan-700 transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-2xl overflow-hidden"
                 >
-                  <FaPhone className="w-5 h-5 group-hover:animate-bounce" />
-                  <span>Call Now</span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent transform -skew-x-12 group-hover:translate-x-48 transition-transform duration-1000"></div>
+                  <FaPhone className="w-6 h-6 relative z-10 group-hover:animate-bounce" />
+                  <span className="relative z-10">Call Now</span>
                 </button>
               </div>
             </div>
@@ -386,27 +470,43 @@ function Footer() {
         </div>
 
         {/* Bottom Copyright Section */}
-        <div className="w-full bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border-t border-gray-700/30 text-center py-8">
+        <div className="w-full bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border-t border-gray-700/30 text-center py-8 relative">
+          {/* Decorative top border */}
+          <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-48 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+          
           <div className="max-w-7xl mx-auto px-4">
             {/* Animated Copyright Text */}
-            <div className="rainbow-text text-xl sm:text-2xl font-bold mb-4">
-              &copy; 2026 ERASTUSFX
+            <div className="rainbow-text text-2xl sm:text-3xl font-bold mb-6 tracking-wider">
+              RACHA HOMES LUXURY LIVING
             </div>
 
             {/* Tagline */}
-            <div className="text-gray-400 mb-6">
-              <p>Master Forex Trading with Expert Guidance</p>
+            <div className="text-gray-300 text-lg mb-8">
+              <p>Experience Unmatched Comfort & Elegance</p>
             </div>
 
-            {/* Additional Info */}
-            <div className="text-gray-500 text-sm space-y-2">
-              <p>
-                📍 Nairobi, Kenya | 📧 erastusngamau90@gmail.com | 📱 +254 715
-                657 800
-              </p>
-              <p className="text-gray-600">
-                Powered by Dr Erastus Coding Co-operation
-              </p>
+            {/* Contact Info */}
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-6">
+              <div className="flex items-center gap-2 text-gold">
+                <FaMapMarkerAlt className="w-4 h-4" />
+                <span>Mombasa, Kenya</span>
+              </div>
+              <div className="hidden sm:block text-gray-600">•</div>
+              <div className="flex items-center gap-2 text-gold">
+                <FaEnvelope className="w-4 h-4" />
+                <span>rachahome@gmail.com</span>
+              </div>
+              <div className="hidden sm:block text-gray-600">•</div>
+              <div className="flex items-center gap-2 text-gold">
+                <FaPhone className="w-4 h-4" />
+                <span>+254 727484317</span>
+              </div>
+            </div>
+
+            {/* Copyright */}
+            <div className="text-gray-500 text-sm">
+              <p className="mb-2">© {new Date().getFullYear()} Racha Homes Luxury Properties. All rights reserved.</p>
+              <p className="text-gray-600">Powered by Dr.Erastus Coding cooperation</p>
             </div>
           </div>
         </div>
@@ -441,7 +541,7 @@ function Footer() {
               transform: translateY(0);
             }
             50% {
-              transform: translateY(-8px);
+              transform: translateY(-10px);
             }
           }
 
@@ -451,10 +551,10 @@ function Footer() {
               transform: translateY(0) rotate(0deg);
             }
             33% {
-              transform: translateY(-6px) rotate(3deg);
+              transform: translateY(-8px) rotate(5deg);
             }
             66% {
-              transform: translateY(4px) rotate(-3deg);
+              transform: translateY(6px) rotate(-5deg);
             }
           }
 
@@ -464,10 +564,10 @@ function Footer() {
               transform: translateY(0) rotate(0deg);
             }
             33% {
-              transform: translateY(4px) rotate(-3deg);
+              transform: translateY(6px) rotate(-5deg);
             }
             66% {
-              transform: translateY(-6px) rotate(3deg);
+              transform: translateY(-8px) rotate(5deg);
             }
           }
 
@@ -484,7 +584,7 @@ function Footer() {
           @keyframes ping-slow {
             75%,
             100% {
-              transform: scale(1.3);
+              transform: scale(1.4);
               opacity: 0;
             }
           }
@@ -516,10 +616,10 @@ function Footer() {
               transform: rotate(0deg);
             }
             25% {
-              transform: rotate(-3deg);
+              transform: rotate(-5deg);
             }
             75% {
-              transform: rotate(3deg);
+              transform: rotate(5deg);
             }
           }
 
@@ -552,7 +652,7 @@ function Footer() {
           }
 
           .animate-spin-slow {
-            animation: spin-slow 15s linear infinite;
+            animation: spin-slow 20s linear infinite;
           }
 
           .animate-wiggle {
@@ -562,23 +662,48 @@ function Footer() {
           .rainbow-text {
             background: linear-gradient(
               90deg,
-              #ff6b6b,
-              #ffa726,
-              #ffee58,
-              #66bb6a,
-              #42a5f5,
-              #7e57c2,
-              #ec407a,
-              #ff6b6b
+              #fbbf24,
+              #f59e0b,
+              #d97706,
+              #fde68a,
+              #fcd34d,
+              #fbbf24,
+              #f59e0b
             );
-            background-size: 400% 400%;
+            background-size: 300% 300%;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: rainbow 8s ease infinite;
+            animation: rainbow 5s ease infinite;
           }
 
-          /* Text overflow handling for email */
+          /* Gold color definition */
+          .from-gold {
+            --tw-gradient-from: #FFD700 var(--tw-gradient-from-position);
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(255, 215, 0, 0));
+          }
+
+          .via-gold {
+            --tw-gradient-stops: var(--tw-gradient-from), #FFD700 var(--tw-gradient-via-position), var(--tw-gradient-to, rgba(255, 215, 0, 0));
+          }
+
+          .to-gold {
+            --tw-gradient-to: #FFD700 var(--tw-gradient-to-position);
+          }
+
+          .text-gold {
+            color: #FFD700;
+          }
+
+          .border-gold {
+            border-color: #FFD700;
+          }
+
+          .bg-gold {
+            background-color: #FFD700;
+          }
+
+          /* Text overflow handling */
           .line-clamp-2 {
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -586,18 +711,13 @@ function Footer() {
             overflow: hidden;
           }
 
-          .break-all {
-            word-break: break-all;
-          }
-
-          .text-ellipsis {
-            text-overflow: ellipsis;
-          }
-
-          /* Smooth transitions */
-          .transition-all {
-            transition-property: all;
-            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+          /* Fallback logo styling */
+          .fallback-logo {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
           }
 
           /* Mobile responsiveness */
@@ -610,10 +730,6 @@ function Footer() {
             .contact-grid {
               grid-template-columns: 1fr;
               gap: 1.5rem;
-            }
-
-            .logo-container {
-              margin-bottom: 2rem;
             }
           }
 
@@ -628,7 +744,6 @@ function Footer() {
               font-size: 0.9rem;
             }
 
-            /* Email text adjustments for mobile */
             .email-text {
               font-size: 0.75rem;
               line-height: 1.2;

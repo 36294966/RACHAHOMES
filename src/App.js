@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./Components/Navbar";
-import BookSession from "./Components/BookSession";
-import ContactSupport from "./Components/ContactSupport";
+import BookUs from "./Components/BookUs";
+import ContactUs from "./Components/ContactUs";
 import LearningMaterial from "./Components/LearningMaterial";
 import HomePage from "./Components/HomePage";
 import Footer from "./Components/Footer";
@@ -15,8 +15,9 @@ function App() {
         <div className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/book-session" element={<BookSession />} />
-            <Route path="/contact-support" element={<ContactSupport />} />
+            <Route path="/bookus" element={<BookUs />} />
+            <Route path="/book-us" element={<BookUs />} />
+            <Route path="/contact-us" element={<ContactUs />} />
             <Route path="/learning-material" element={<LearningMaterial />} />
           </Routes>
         </div>
