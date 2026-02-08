@@ -44,11 +44,19 @@ function Navbar() {
 
   // Logo colors for twinkling effect
   const logoColors = [
+<<<<<<< HEAD
     { name: "green", value: "rgba(34, 197, 94, 0.5)" },
     { name: "blue", value: "rgba(59, 130, 246, 0.5)" },
     { name: "amber", value: "rgba(251, 191, 36, 0.5)" },
     { name: "emerald", value: "rgba(16, 185, 129, 0.5)" },
     { name: "orange", value: "rgba(249, 115, 22, 0.5)" },
+=======
+    { name: "blue", value: "rgba(59, 130, 246, 0.5)" },
+    { name: "purple", value: "rgba(168, 85, 247, 0.5)" },
+    { name: "pink", value: "rgba(236, 72, 153, 0.5)" },
+    { name: "cyan", value: "rgba(34, 211, 238, 0.5)" },
+    { name: "orange", value: "rgba(251, 146, 60, 0.5)" },
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
   ];
 
   // Initialize twinkle particles
@@ -66,7 +74,11 @@ function Navbar() {
       distance: Math.random() * 40 + 20,
     }));
     setTwinkleParticles(particles);
+<<<<<<< HEAD
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+=======
+  }, []);
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
 
   // Handle scroll effect for navbar and scroll-to-top button
   useEffect(() => {
@@ -162,7 +174,11 @@ function Navbar() {
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
+<<<<<<< HEAD
   }, [isHoveringLogo, logoColors.length]);
+=======
+  }, [isHoveringLogo]);
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
 
   // Function to scroll to top
   const scrollToTop = () => {
@@ -405,7 +421,11 @@ function Navbar() {
 
             {/* Logo container - Circular with enhanced visibility */}
             <div
+<<<<<<< HEAD
               className={`relative bg-gradient-to-br from-emerald-600 via-green-600 to-amber-500 p-1.5 rounded-full transition-all duration-500 ${
+=======
+              className={`relative bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 p-1.5 rounded-full transition-all duration-500 ${
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
                 isHoveringLogo ? "scale-110" : "scale-100"
               }`}
             >
@@ -414,11 +434,19 @@ function Navbar() {
                 className="absolute inset-0 rounded-full transition-all duration-3000"
                 style={{
                   background: `conic-gradient(from ${logoRotation}deg, 
+<<<<<<< HEAD
                     rgba(16, 185, 129, 0.7) 0deg,
                     rgba(34, 197, 94, 0.7) 90deg,
                     rgba(251, 191, 36, 0.7) 180deg,
                     rgba(249, 115, 22, 0.7) 270deg,
                     rgba(16, 185, 129, 0.7) 360deg)`,
+=======
+                    rgba(59, 130, 246, 0.7) 0deg,
+                    rgba(168, 85, 247, 0.7) 90deg,
+                    rgba(236, 72, 153, 0.7) 180deg,
+                    rgba(34, 211, 238, 0.7) 270deg,
+                    rgba(59, 130, 246, 0.7) 360deg)`,
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
                 }}
               ></div>
 
@@ -442,7 +470,11 @@ function Navbar() {
                 <div className="relative w-full h-full flex items-center justify-center">
                   <img
                     src={Logo}
+<<<<<<< HEAD
                     alt="BNB Homes Logo"
+=======
+                    alt="ErastusFX Logo"
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
                     className={`w-full h-full object-contain transition-all duration-700 ${
                       isHoveringLogo ? "scale-110" : "scale-100"
                     }`}
@@ -484,7 +516,11 @@ function Navbar() {
               </div>
             </div>
 
+<<<<<<< HEAD
             {/* Enhanced BNB badge - Larger and more attractive */}
+=======
+            {/* Enhanced FX badge - Larger and more attractive */}
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
             <div
               className={`absolute -top-3 -right-3 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl border-3 border-white/90 transition-all duration-300 ${
                 isHoveringLogo ? "scale-115 rotate-15 shadow-3xl" : "scale-100"
@@ -499,7 +535,11 @@ function Navbar() {
               {/* Text container with enhanced styling */}
               <div className="flex items-center justify-center w-full h-full p-2.5">
                 <span className="text-base font-black text-white leading-none tracking-tighter drop-shadow-[0_3px_3px_rgba(0,0,0,0.6)]">
+<<<<<<< HEAD
                   BNB
+=======
+                  FX
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
                 </span>
               </div>
               {/* Enhanced badge glow */}
@@ -729,7 +769,11 @@ function Navbar() {
                     }}
                   ></div>
                   <div
+<<<<<<< HEAD
                     className={`relative bg-gradient-to-br from-emerald-600 via-green-600 to-amber-500 p-1.5 rounded-full transition-all duration-500 ${
+=======
+                    className={`relative bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 p-1.5 rounded-full transition-all duration-500 ${
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
                       isHoveringLogo ? "scale-105" : ""
                     }`}
                   >
@@ -751,7 +795,11 @@ function Navbar() {
                       <div className="relative w-full h-full flex items-center justify-center">
                         <img
                           src={Logo}
+<<<<<<< HEAD
                           alt="BNB Homes Logo"
+=======
+                          alt="ErastusFX Logo"
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
                           className={`w-full h-full object-contain cursor-pointer transition-all duration-500 
                                    group-hover:scale-110 group-hover:rotate-3`}
                           style={{
@@ -790,7 +838,11 @@ function Navbar() {
                       ></div>
                     </div>
                   </div>
+<<<<<<< HEAD
                   {/* Mobile BNB badge */}
+=======
+                  {/* Mobile FX badge */}
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
                   <div
                     className={`absolute -top-3 -right-3 w-16 h-16 rounded-full flex items-center justify-center shadow-xl border-3 border-white transition-all duration-300 ${
                       isHoveringLogo ? "scale-115 rotate-15" : ""
@@ -807,7 +859,11 @@ function Navbar() {
                   >
                     <div className="flex items-center justify-center w-full h-full p-2.5">
                       <span className="text-base font-black text-white leading-none tracking-tighter drop-shadow-[0_3px_3px_rgba(0,0,0,0.6)]">
+<<<<<<< HEAD
                         BNB
+=======
+                        FX
+>>>>>>> 59a26f5f47eb2b383695d1d4575cb73818faf32a
                       </span>
                     </div>
                   </div>
