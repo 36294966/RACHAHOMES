@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   HomeIcon,
   MenuIcon,
@@ -33,7 +33,39 @@ function Navbar() {
   const [users, setUsers] = useState([]);
   const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [isHoveringLogo, setIsHoveringLogo] = useState(false);
+  const [logoRotation, setLogoRotation] = useState(0);
+  const [currentColor, setCurrentColor] = useState(0);
+  const [outwardPulse, setOutwardPulse] = useState(0);
+  const [twinkleParticles, setTwinkleParticles] = useState([]);
+  const logoRef = useRef(null);
   const navigate = useNavigate();
+
+  // Logo colors for twinkling effect
+  const logoColors = [
+    { name: "blue", value: "rgba(59, 130, 246, 0.5)" },
+    { name: "purple", value: "rgba(168, 85, 247, 0.5)" },
+    { name: "pink", value: "rgba(236, 72, 153, 0.5)" },
+    { name: "cyan", value: "rgba(34, 211, 238, 0.5)" },
+    { name: "orange", value: "rgba(251, 146, 60, 0.5)" },
+  ];
+
+  // Initialize twinkle particles
+  useEffect(() => {
+    const particles = Array.from({ length: 24 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 3 + 1,
+      speed: Math.random() * 0.4 + 0.2,
+      opacity: Math.random() * 0.3 + 0.1,
+      delay: Math.random() * 4,
+      colorIndex: Math.floor(Math.random() * logoColors.length),
+      direction: Math.random() * 360,
+      distance: Math.random() * 40 + 20,
+    }));
+    setTwinkleParticles(particles);
+  }, []);
 
   // Handle scroll effect for navbar and scroll-to-top button
   useEffect(() => {
@@ -60,6 +92,76 @@ function Navbar() {
       setUsers(JSON.parse(savedUsers));
     }
   }, []);
+
+  // Logo animation effect and outward blinking
+  useEffect(() => {
+    let animationFrameId;
+    let lastTime = 0;
+    let colorChangeTime = 0;
+    let pulseTime = 0;
+
+    const animateLogo = (timestamp) => {
+      if (!lastTime) lastTime = timestamp;
+      if (!colorChangeTime) colorChangeTime = timestamp;
+      if (!pulseTime) pulseTime = timestamp;
+
+      const deltaTime = timestamp - lastTime;
+      lastTime = timestamp;
+
+      // Smooth rotation on hover
+      if (isHoveringLogo) {
+        setLogoRotation((prev) => (prev + deltaTime * 0.05) % 360);
+      } else {
+        setLogoRotation((prev) => {
+          if (prev > 0 && prev < 360) {
+            return prev * 0.95;
+          }
+          return 0;
+        });
+      }
+
+      // Outward pulse effect every 2 seconds
+      if (timestamp - pulseTime > 2000) {
+        setOutwardPulse(1);
+        setTimeout(() => setOutwardPulse(0), 800);
+        pulseTime = timestamp;
+      }
+
+      // Change color every 2.5 seconds
+      if (timestamp - colorChangeTime > 2500) {
+        setCurrentColor((prev) => (prev + 1) % logoColors.length);
+        colorChangeTime = timestamp;
+      }
+
+      // Animate twinkle particles with outward movement
+      const time = timestamp * 0.001;
+      setTwinkleParticles((prev) =>
+        prev.map((particle) => ({
+          ...particle,
+          opacity:
+            0.15 + Math.sin(time * particle.speed + particle.delay) * 0.2,
+          colorIndex:
+            Math.floor(time * particle.speed * 0.4) % logoColors.length,
+          x:
+            50 +
+            Math.cos((particle.direction * Math.PI) / 180) *
+              (particle.distance + Math.sin(time * particle.speed) * 10),
+          y:
+            50 +
+            Math.sin((particle.direction * Math.PI) / 180) *
+              (particle.distance + Math.sin(time * particle.speed) * 10),
+        }))
+      );
+
+      animationFrameId = requestAnimationFrame(animateLogo);
+    };
+
+    animationFrameId = requestAnimationFrame(animateLogo);
+
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [isHoveringLogo]);
 
   // Function to scroll to top
   const scrollToTop = () => {
@@ -236,38 +338,262 @@ function Navbar() {
             : "shadow-xl border-b-2 border-orange-400/50 py-3"
         }`}
       >
-        {/* Logo */}
+        {/* Enhanced Circular Logo */}
         <div className="flex-shrink-0">
           <div
             className="relative group cursor-pointer"
             onClick={() => handleNavigation("/")}
+            onMouseEnter={() => setIsHoveringLogo(true)}
+            onMouseLeave={() => setIsHoveringLogo(false)}
+            ref={logoRef}
           >
-            {/* Outer glow effect */}
-            <div className="absolute -inset-3 bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 rounded-full blur-lg opacity-60 group-hover:opacity-80 transition duration-500"></div>
+            {/* Outward blinking wave effect */}
+            <div
+              className="absolute -inset-8 rounded-full transition-all duration-1000"
+              style={{
+                background: `radial-gradient(circle at center, 
+                  ${logoColors[currentColor].value} 0%,
+                  ${
+                    logoColors[(currentColor + 1) % logoColors.length].value
+                  } 30%,
+                  ${
+                    logoColors[(currentColor + 2) % logoColors.length].value
+                  } 60%,
+                  transparent 100%)`,
+                filter: "blur(25px)",
+                opacity: outwardPulse * 0.6,
+                transform: `scale(${1 + outwardPulse * 0.5})`,
+              }}
+            ></div>
 
-            {/* Logo container */}
-            <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 p-2 rounded-full">
-              <div className="relative bg-white rounded-full p-1">
-                <img
-                  src={Logo}
-                  alt="ErastusFX Logo"
-                  className="w-32 h-32 object-contain transition-all duration-500 
-                           group-hover:scale-110 group-hover:rotate-3 
-                           rounded-full"
+            {/* Continuous outward spreading rings */}
+            <div
+              className="absolute -inset-6 rounded-full border-4"
+              style={{
+                borderColor: logoColors[currentColor].value,
+                opacity: 0.3,
+                animation:
+                  "ripple-out 3s cubic-bezier(0, 0.2, 0.8, 1) infinite",
+              }}
+            ></div>
+
+            <div
+              className="absolute -inset-8 rounded-full border-4"
+              style={{
+                borderColor:
+                  logoColors[(currentColor + 2) % logoColors.length].value,
+                opacity: 0.2,
+                animation:
+                  "ripple-out 3s cubic-bezier(0, 0.2, 0.8, 1) infinite 0.5s",
+              }}
+            ></div>
+
+            <div
+              className="absolute -inset-10 rounded-full border-4"
+              style={{
+                borderColor:
+                  logoColors[(currentColor + 4) % logoColors.length].value,
+                opacity: 0.1,
+                animation:
+                  "ripple-out 3s cubic-bezier(0, 0.2, 0.8, 1) infinite 1s",
+              }}
+            ></div>
+
+            {/* Logo container - Circular with enhanced visibility */}
+            <div
+              className={`relative bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 p-1.5 rounded-full transition-all duration-500 ${
+                isHoveringLogo ? "scale-110" : "scale-100"
+              }`}
+            >
+              {/* Inner rotating gradient with enhanced brightness */}
+              <div
+                className="absolute inset-0 rounded-full transition-all duration-3000"
+                style={{
+                  background: `conic-gradient(from ${logoRotation}deg, 
+                    rgba(59, 130, 246, 0.7) 0deg,
+                    rgba(168, 85, 247, 0.7) 90deg,
+                    rgba(236, 72, 153, 0.7) 180deg,
+                    rgba(34, 211, 238, 0.7) 270deg,
+                    rgba(59, 130, 246, 0.7) 360deg)`,
+                }}
+              ></div>
+
+              {/* Logo image container - Circular with enhanced visibility */}
+              <div className="relative bg-gradient-to-b from-white to-gray-100 rounded-full overflow-hidden w-40 h-40 flex items-center justify-center p-1">
+                {/* Enhanced background with color cycle for better text visibility */}
+                <div
+                  className="absolute inset-0 rounded-full transition-all duration-2000"
                   style={{
-                    filter: "brightness(1.1) contrast(1.2) saturate(1.3)",
-                    transformOrigin: "center center",
+                    background: `radial-gradient(circle at center, 
+                      ${logoColors[currentColor].value} 0%,
+                      ${
+                        logoColors[(currentColor + 1) % logoColors.length].value
+                      } 50%,
+                      transparent 80%)`,
+                    opacity: 0.4,
                   }}
-                />
+                ></div>
+
+                {/* Logo image - Full size with enhanced visibility */}
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <img
+                    src={Logo}
+                    alt="ErastusFX Logo"
+                    className={`w-full h-full object-contain transition-all duration-700 ${
+                      isHoveringLogo ? "scale-110" : "scale-100"
+                    }`}
+                    style={{
+                      filter:
+                        "brightness(1.2) contrast(1.3) saturate(1.4) drop-shadow(0 0 12px rgba(255,255,255,0.4))",
+                      transformOrigin: "center center",
+                    }}
+                  />
+
+                  {/* Inner glow overlay for text enhancement */}
+                  <div
+                    className="absolute inset-0 rounded-full transition-all duration-1000"
+                    style={{
+                      background: `radial-gradient(circle at center, 
+                        rgba(255, 255, 255, 0.3) 0%,
+                        rgba(255, 255, 255, 0.15) 40%,
+                        transparent 70%)`,
+                      mixBlendMode: "overlay",
+                    }}
+                  ></div>
+                </div>
+
+                {/* Enhanced shimmer effect */}
+                <div
+                  className="absolute inset-0 rounded-full transition-all duration-4000"
+                  style={{
+                    background: `linear-gradient(90deg, 
+                      transparent 20%, 
+                      rgba(255,255,255,0.4) 50%, 
+                      transparent 80%)`,
+                    transform: `translateX(-100%) rotate(${logoRotation}deg)`,
+                    animation: isHoveringLogo
+                      ? "shimmer 2.5s infinite"
+                      : "none",
+                    opacity: 0.4,
+                  }}
+                ></div>
               </div>
             </div>
 
-            {/* FX badge */}
+            {/* Enhanced FX badge - Larger and more attractive */}
             <div
-              className="absolute -top-3 -right-3 w-10 h-10 bg-gradient-to-r from-yellow-400 to-orange-500 
-                          rounded-full flex items-center justify-center shadow-xl border-2 border-white"
+              className={`absolute -top-3 -right-3 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl border-3 border-white/90 transition-all duration-300 ${
+                isHoveringLogo ? "scale-115 rotate-15 shadow-3xl" : "scale-100"
+              }`}
+              style={{
+                background: `linear-gradient(135deg, 
+                  ${logoColors[currentColor].value}, 
+                  ${logoColors[(currentColor + 1) % logoColors.length].value})`,
+                boxShadow: `0 0 25px ${logoColors[currentColor].value}`,
+              }}
             >
-              <span className="text-sm font-extrabold text-gray-900">FX</span>
+              {/* Text container with enhanced styling */}
+              <div className="flex items-center justify-center w-full h-full p-2.5">
+                <span className="text-base font-black text-white leading-none tracking-tighter drop-shadow-[0_3px_3px_rgba(0,0,0,0.6)]">
+                  FX
+                </span>
+              </div>
+              {/* Enhanced badge glow */}
+              <div
+                className="absolute inset-0 rounded-full blur-lg transition-opacity duration-1000"
+                style={{
+                  background: `radial-gradient(circle at center, 
+                    ${logoColors[currentColor].value} 0%,
+                    ${
+                      logoColors[(currentColor + 1) % logoColors.length].value
+                    } 50%,
+                    transparent 80%)`,
+                  opacity: 0.6,
+                  animation: "pulse-strong 2s ease-in-out infinite",
+                }}
+              ></div>
+
+              {/* Badge border glow */}
+              <div
+                className="absolute -inset-1 rounded-full blur-sm"
+                style={{
+                  background: `conic-gradient(from 0deg, 
+                    ${logoColors[currentColor].value},
+                    ${logoColors[(currentColor + 2) % logoColors.length].value},
+                    ${logoColors[(currentColor + 4) % logoColors.length].value},
+                    ${logoColors[currentColor].value})`,
+                  opacity: 0.5,
+                  animation: "spin 4s linear infinite",
+                }}
+              ></div>
+            </div>
+
+            {/* Multiple twinkling particles moving outward */}
+            {twinkleParticles.map((particle) => (
+              <div
+                key={particle.id}
+                className="absolute rounded-full"
+                style={{
+                  left: `${particle.x}%`,
+                  top: `${particle.y}%`,
+                  width: `${particle.size}px`,
+                  height: `${particle.size}px`,
+                  backgroundColor: logoColors[particle.colorIndex].value,
+                  filter: "blur(1.5px)",
+                  transform: `translate(-50%, -50%)`,
+                  opacity: particle.opacity,
+                  animation: `twinkle-out ${
+                    1.5 + particle.speed
+                  }s ease-in-out infinite ${particle.delay}s`,
+                  boxShadow: `0 0 ${particle.size * 2}px ${
+                    logoColors[particle.colorIndex].value
+                  }`,
+                }}
+              />
+            ))}
+
+            {/* Enhanced orbiting elements with outward spread */}
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+              <div
+                key={i}
+                className="absolute rounded-full"
+                style={{
+                  left: "50%",
+                  top: "50%",
+                  width: "3px",
+                  height: "3px",
+                  backgroundColor: logoColors[i % logoColors.length].value,
+                  opacity: 0.6,
+                  transform: `
+                    translate(-50%, -50%) 
+                    rotate(${i * 36 + logoRotation * 0.2}deg) 
+                    translateX(${isHoveringLogo ? "90px" : "85px"}) 
+                    rotate(${-(i * 36 + logoRotation * 0.2)}deg)
+                  `,
+                  transition: "all 0.6s ease",
+                  animation: `orbit-out ${4 + i * 0.4}s linear infinite`,
+                  boxShadow: `0 0 8px ${
+                    logoColors[i % logoColors.length].value
+                  }`,
+                }}
+              />
+            ))}
+
+            {/* Central sparkle effect */}
+            <div
+              className="absolute inset-0 flex items-center justify-center"
+              style={{
+                animation: outwardPulse ? "sparkle 0.8s ease-out" : "none",
+              }}
+            >
+              <div
+                className="w-2 h-2 rounded-full"
+                style={{
+                  backgroundColor: logoColors[currentColor].value,
+                  boxShadow: `0 0 20px 10px ${logoColors[currentColor].value}`,
+                  opacity: outwardPulse * 0.7,
+                }}
+              ></div>
             </div>
           </div>
         </div>
@@ -388,23 +714,108 @@ function Navbar() {
             {/* Welcome Header */}
             <div className="px-6 py-5 text-center border-b-2 border-orange-400/30 bg-gradient-to-r from-orange-900/80 to-red-900/80 backdrop-blur-sm">
               <div className="flex items-center justify-center space-x-3 mb-3">
-                {/* Mobile Logo */}
-                <div className="relative group">
-                  <div className="absolute -inset-3 bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 rounded-full blur-lg opacity-60 group-hover:opacity-80 transition duration-500"></div>
-                  <div className="relative bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 p-2 rounded-full">
-                    <div className="relative bg-white rounded-full p-1">
-                      <img
-                        src={Logo}
-                        alt="ErastusFX Logo"
-                        className="w-32 h-32 object-contain cursor-pointer transition-all duration-500 
-                                 group-hover:scale-110 group-hover:rotate-3 
-                                 rounded-full"
+                {/* Enhanced Mobile Logo */}
+                <div
+                  className="relative group"
+                  onClick={() => handleNavigation("/")}
+                  onMouseEnter={() => setIsHoveringLogo(true)}
+                  onMouseLeave={() => setIsHoveringLogo(false)}
+                >
+                  <div
+                    className="absolute -inset-6 rounded-full transition-all duration-500"
+                    style={{
+                      background: `radial-gradient(circle at center, 
+                        ${logoColors[currentColor].value} 0%,
+                        ${
+                          logoColors[(currentColor + 1) % logoColors.length]
+                            .value
+                        } 20%,
+                        transparent 70%)`,
+                      filter: "blur(20px)",
+                      opacity: 0.4,
+                    }}
+                  ></div>
+                  <div
+                    className={`relative bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 p-1.5 rounded-full transition-all duration-500 ${
+                      isHoveringLogo ? "scale-105" : ""
+                    }`}
+                  >
+                    <div className="relative bg-gradient-to-b from-white to-gray-100 rounded-full overflow-hidden w-40 h-40 flex items-center justify-center p-1">
+                      <div
+                        className="absolute inset-0 rounded-full transition-all duration-2000"
                         style={{
-                          filter: "brightness(1.1) contrast(1.2) saturate(1.3)",
-                          transformOrigin: "center center",
+                          background: `radial-gradient(circle at center, 
+                            ${logoColors[currentColor].value} 0%,
+                            ${
+                              logoColors[(currentColor + 1) % logoColors.length]
+                                .value
+                            } 50%,
+                            transparent 80%)`,
+                          opacity: 0.4,
                         }}
-                        onClick={() => handleNavigation("/")}
-                      />
+                      ></div>
+
+                      <div className="relative w-full h-full flex items-center justify-center">
+                        <img
+                          src={Logo}
+                          alt="ErastusFX Logo"
+                          className={`w-full h-full object-contain cursor-pointer transition-all duration-500 
+                                   group-hover:scale-110 group-hover:rotate-3`}
+                          style={{
+                            filter:
+                              "brightness(1.2) contrast(1.3) saturate(1.4) drop-shadow(0 0 12px rgba(255,255,255,0.4))",
+                            transformOrigin: "center center",
+                          }}
+                          onClick={() => handleNavigation("/")}
+                        />
+
+                        <div
+                          className="absolute inset-0 rounded-full transition-all duration-1000"
+                          style={{
+                            background: `radial-gradient(circle at center, 
+                              rgba(255, 255, 255, 0.3) 0%,
+                              rgba(255, 255, 255, 0.15) 40%,
+                              transparent 70%)`,
+                            mixBlendMode: "overlay",
+                          }}
+                        ></div>
+                      </div>
+
+                      <div
+                        className="absolute inset-0 rounded-full transition-all duration-4000"
+                        style={{
+                          background: `linear-gradient(90deg, 
+                            transparent 20%, 
+                            rgba(255,255,255,0.4) 50%, 
+                            transparent 80%)`,
+                          transform: `translateX(-100%) rotate(${logoRotation}deg)`,
+                          animation: isHoveringLogo
+                            ? "shimmer 2.5s infinite"
+                            : "none",
+                          opacity: 0.4,
+                        }}
+                      ></div>
+                    </div>
+                  </div>
+                  {/* Mobile FX badge */}
+                  <div
+                    className={`absolute -top-3 -right-3 w-16 h-16 rounded-full flex items-center justify-center shadow-xl border-3 border-white transition-all duration-300 ${
+                      isHoveringLogo ? "scale-115 rotate-15" : ""
+                    }`}
+                    style={{
+                      background: `linear-gradient(135deg, 
+                        ${logoColors[currentColor].value}, 
+                        ${
+                          logoColors[(currentColor + 1) % logoColors.length]
+                            .value
+                        })`,
+                      boxShadow: `0 0 20px ${logoColors[currentColor].value}`,
+                    }}
+                  >
+                    <div className="flex items-center justify-center w-full h-full p-2.5">
+                      <span className="text-base font-black text-white leading-none tracking-tighter drop-shadow-[0_3px_3px_rgba(0,0,0,0.6)]">
+                        FX
+                      </span>
                     </div>
                   </div>
                 </div>
