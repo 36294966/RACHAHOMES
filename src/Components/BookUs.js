@@ -113,9 +113,15 @@ function BookUs() {
   };
 
   const generateBookingId = () => {
-    const timestamp = Date.now().toString().slice(-6);
-    const random = Math.random().toString(36).substr(2, 3).toUpperCase();
-    return `RACHA${timestamp}${random}`;
+    const now = new Date();
+    
+    // Format: RACHADDMMHHMM (RACHA + Day + Month + Hour + Minute)
+    const day = now.getDate().toString().padStart(2, '0');
+    const month = (now.getMonth() + 1).toString().padStart(2, '0');
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    
+    return `RACHA${day}${month}${hours}${minutes}`;
   };
 
   const calculateNights = () => {
@@ -126,6 +132,465 @@ function BookUs() {
       return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     }
     return 0;
+  };
+
+  const getDayOfWeek = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-US", { weekday: "long" });
+  };
+
+  const createHTMLEmailTemplate = (bookingId) => {
+    const formattedCheckIn = new Date(bookingData.checkIn).toLocaleDateString(
+      "en-US",
+      {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      },
+    );
+
+    const formattedCheckOut = new Date(
+      bookingData.checkOut,
+    ).toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+
+    const checkInDay = getDayOfWeek(bookingData.checkIn);
+    const checkOutDay = getDayOfWeek(bookingData.checkOut);
+
+    const nights = calculateNights();
+    const inquiryDate = new Date().toLocaleDateString("en-US", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+
+    return `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>New Booking Inquiry - ${bookingId}</title>
+        <style>
+          * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+          }
+          
+          body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+          }
+          
+          .email-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+          }
+          
+          .header {
+            background: linear-gradient(135deg, #0f766e 0%, #0891b2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+          }
+          
+          .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%);
+            background-size: 30px 30px;
+            animation: stars 20s linear infinite;
+          }
+          
+          @keyframes stars {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+          
+          .booking-id {
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin: 20px 0;
+            color: #fef3c7;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+          }
+          
+          .property-name {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+          }
+          
+          .property-name::before {
+            content: '🏠';
+          }
+          
+          .section {
+            padding: 30px;
+            border-bottom: 1px solid #e5e7eb;
+          }
+          
+          .section-title {
+            color: #0f766e;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+          }
+          
+          .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+          }
+          
+          .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid #0d9488;
+          }
+          
+          .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0d9488, #0891b2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+          }
+          
+          .info-content h4 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+          }
+          
+          .info-content p {
+            color: #1e293b;
+            font-size: 16px;
+            font-weight: 500;
+          }
+          
+          .highlight-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 2px solid #fbbf24;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+          }
+          
+          .highlight-title {
+            color: #92400e;
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+          }
+          
+          .highlight-content {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0f766e;
+          }
+          
+          .special-requests {
+            background: #e0f2fe;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #0284c7;
+          }
+          
+          .special-requests h4 {
+            color: #0369a1;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+          }
+          
+          .footer {
+            background: linear-gradient(135deg, #1e293b, #334155);
+            color: white;
+            padding: 30px;
+            text-align: center;
+          }
+          
+          .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+          }
+          
+          .footer-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+          }
+          
+          .status-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+          }
+          
+          .timestamp {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 20px;
+          }
+          
+          .emoji {
+            font-size: 24px;
+          }
+          
+          @media (max-width: 600px) {
+            .info-grid {
+              grid-template-columns: 1fr;
+            }
+            
+            .booking-id {
+              font-size: 28px;
+            }
+            
+            .section {
+              padding: 20px;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="email-container">
+          <!-- Header -->
+          <div class="header">
+            <h1 class="property-name">${propertyDetails.name}</h1>
+            <p style="color: #d1fae5; margin-bottom: 20px;">${propertyDetails.address}</p>
+            <div class="status-badge">⭐ ${propertyDetails.rating} (${propertyDetails.reviews} reviews)</div>
+            
+            <div style="margin: 30px 0;">
+              <div style="color: #d1fae5; font-size: 14px; margin-bottom: 5px;">NEW BOOKING INQUIRY</div>
+              <div class="booking-id">${bookingId}</div>
+              <div style="color: #d1fae5; font-size: 14px;">${inquiryDate}</div>
+            </div>
+          </div>
+          
+          <!-- Guest Information -->
+          <div class="section">
+            <h2 class="section-title">👤 Guest Information</h2>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="icon">👤</div>
+                <div class="info-content">
+                  <h4>Full Name</h4>
+                  <p>${bookingData.fullName}</p>
+                </div>
+              </div>
+              
+              <div class="info-item">
+                <div class="icon">📧</div>
+                <div class="info-content">
+                  <h4>Email Address</h4>
+                  <p>${bookingData.email}</p>
+                </div>
+              </div>
+              
+              <div class="info-item">
+                <div class="icon">📱</div>
+                <div class="info-content">
+                  <h4>Phone Number</h4>
+                  <p>${bookingData.phone}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Booking Details -->
+          <div class="section">
+            <h2 class="section-title">📅 Booking Details</h2>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="icon">🏨</div>
+                <div class="info-content">
+                  <h4>Check-in Date</h4>
+                  <p>${formattedCheckIn} (${checkInDay})</p>
+                </div>
+              </div>
+              
+              <div class="info-item">
+                <div class="icon">🚪</div>
+                <div class="info-content">
+                  <h4>Check-out Date</h4>
+                  <p>${formattedCheckOut} (${checkOutDay})</p>
+                </div>
+              </div>
+              
+              <div class="info-item">
+                <div class="icon">🌙</div>
+                <div class="info-content">
+                  <h4>Duration</h4>
+                  <p>${nights} ${nights === 1 ? "Night" : "Nights"}</p>
+                </div>
+              </div>
+              
+              <div class="info-item">
+                <div class="icon">👥</div>
+                <div class="info-content">
+                  <h4>Number of Guests</h4>
+                  <p>${bookingData.guests} ${bookingData.guests === 1 ? "Guest" : "Guests"}</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="highlight-box">
+              <div class="highlight-title">✨ Selected Stay Duration</div>
+              <div class="highlight-content">${nights} ${nights === 1 ? "Night" : "Nights"} at ${propertyDetails.name}</div>
+            </div>
+          </div>
+          
+          <!-- Special Requests -->
+          ${bookingData.specialRequests ? `
+          <div class="section">
+            <h2 class="section-title">💬 Special Requests</h2>
+            <div class="special-requests">
+              <h4>🎯 Guest Preferences & Notes</h4>
+              <p>${bookingData.specialRequests}</p>
+            </div>
+          </div>
+          ` : ''}
+          
+          <!-- Property Summary -->
+          <div class="section" style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe);">
+            <h2 class="section-title">🏠 Property Summary</h2>
+            <div style="text-align: center;">
+              <div style="font-size: 48px; margin-bottom: 15px;">${propertyDetails.name}</div>
+              <div style="color: #64748b; margin-bottom: 25px; font-size: 18px;">
+                <span style="color: #0f766e; font-weight: bold;">📍</span> ${propertyDetails.address}
+              </div>
+              
+              <div style="display: flex; justify-content: center; gap: 30px; margin: 30px 0; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                  <div style="font-size: 32px;">⭐</div>
+                  <div style="font-weight: bold; color: #0f766e;">${propertyDetails.rating}/5.0</div>
+                  <div style="color: #64748b; font-size: 14px;">Rating</div>
+                </div>
+                
+                <div style="text-align: center;">
+                  <div style="font-size: 32px;">📊</div>
+                  <div style="font-weight: bold; color: #0f766e;">${propertyDetails.reviews}</div>
+                  <div style="color: #64748b; font-size: 14px;">Reviews</div>
+                </div>
+                
+                <div style="text-align: center;">
+                  <div style="font-size: 32px;">🏆</div>
+                  <div style="font-weight: bold; color: #0f766e;">Premium</div>
+                  <div style="color: #64748b; font-size: 14px;">Category</div>
+                </div>
+              </div>
+              
+              <div style="background: white; padding: 20px; border-radius: 12px; margin-top: 20px; border: 1px solid #e2e8f0;">
+                <div style="color: #0f766e; font-weight: bold; margin-bottom: 10px;">✨ Property Features:</div>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+                  <span style="background: #dcfce7; padding: 8px 15px; border-radius: 20px; color: #166534;">🏊 Pool</span>
+                  <span style="background: #fef3c7; padding: 8px 15px; border-radius: 20px; color: #92400e;">🍽️ Kitchen</span>
+                  <span style="background: #dbeafe; padding: 8px 15px; border-radius: 20px; color: #1e40af;">🚗 Parking</span>
+                  <span style="background: #f3e8ff; padding: 8px 15px; border-radius: 20px; color: #6b21a8;">🏖️ Beach Access</span>
+                  <span style="background: #fce7f3; padding: 8px 15px; border-radius: 20px; color: #9d174d;">🛏️ Luxury Rooms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Footer -->
+          <div class="footer">
+            <div style="font-size: 24px; margin-bottom: 15px;">${propertyDetails.name}</div>
+            <div style="color: #cbd5e1; margin-bottom: 20px;">${propertyDetails.address}</div>
+            
+            <div class="footer-icons">
+              <div class="footer-icon">📱</div>
+              <div class="footer-icon">📧</div>
+              <div class="footer-icon">📍</div>
+              <div class="footer-icon">⭐</div>
+            </div>
+            
+            <div style="margin: 20px 0;">
+              <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                <div style="color: #fef3c7; font-size: 16px; margin-bottom: 5px;">📞 Contact Information</div>
+                <div style="color: white; font-weight: bold;">+254 727 484 317 | ${EMAILJS_CONFIG.TARGET_EMAIL}</div>
+              </div>
+              
+              <div style="background: rgba(16, 185, 129, 0.2); padding: 12px; border-radius: 10px; margin-bottom: 15px;">
+                <div style="color: #a7f3d0; font-size: 14px;">⏰ Response Time: Within 24 Hours</div>
+              </div>
+            </div>
+            
+            <div class="timestamp">
+              Inquiry generated: ${new Date().toLocaleString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                timeZoneName: 'short'
+              })}
+            </div>
+          </div>
+        </div>
+      </body>
+      </html>
+    `;
   };
 
   const sendEmail = async (bookingId) => {
@@ -150,7 +615,22 @@ function BookUs() {
         day: "numeric",
       });
 
+      const checkInDay = getDayOfWeek(bookingData.checkIn);
+      const checkOutDay = getDayOfWeek(bookingData.checkOut);
+
       const nights = calculateNights();
+      const inquiryDate = new Date().toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      const inquiryTime = new Date().toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
 
       // Prepare template parameters for EmailJS
       const templateParams = {
@@ -163,6 +643,10 @@ function BookUs() {
         guest_phone: bookingData.phone,
         check_in_date: formattedCheckIn,
         check_out_date: formattedCheckOut,
+        formatted_check_in: formattedCheckIn,
+        formatted_check_out: formattedCheckOut,
+        check_in_day: checkInDay,
+        check_out_day: checkOutDay,
         check_in_raw: bookingData.checkIn,
         check_out_raw: bookingData.checkOut,
         number_of_nights: nights,
@@ -171,88 +655,83 @@ function BookUs() {
           bookingData.specialRequests || "No special requests provided",
         property_name: propertyDetails.name,
         property_address: propertyDetails.address,
-        inquiry_date: new Date().toLocaleDateString("en-US", {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
-        inquiry_time: new Date().toLocaleTimeString("en-US", {
-          hour: "2-digit",
-          minute: "2-digit",
-        }),
+        property_rating: propertyDetails.rating,
+        property_reviews: propertyDetails.reviews,
+        inquiry_date: inquiryDate,
+        inquiry_time: inquiryTime,
         total_nights:
           nights > 0
             ? `${nights} ${nights === 1 ? "Night" : "Nights"}`
             : "Not specified",
         guest_count: `${bookingData.guests} ${bookingData.guests === 1 ? "Guest" : "Guests"}`,
-        subject: `New Booking Inquiry - ${bookingId} - ${bookingData.fullName}`,
+        subject: `🎉 New Booking Inquiry - ${bookingId} - ${bookingData.fullName}`,
         message_title: `NEW BOOKING INQUIRY RECEIVED - ${bookingId}`,
+        html_content: createHTMLEmailTemplate(bookingId),
 
-        // All booking details in structured format
+        // All booking details in structured format with emojis
         booking_details: `
-          ================================
-          BOOKING INQUIRY DETAILS
-          ================================
+          🎉 NEW BOOKING INQUIRY - ${bookingId} 🎉
+          =============================================
           
-          📋 INQUIRY ID: ${bookingId}
-          📅 INQUIRY DATE: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}
+          📅 INQUIRY DATE: ${inquiryDate} ${inquiryTime}
           
           👤 GUEST INFORMATION:
-          --------------------
-          • Full Name: ${bookingData.fullName}
-          • Email: ${bookingData.email}
-          • Phone: ${bookingData.phone}
+          ────────────────────
+          👤 Full Name: ${bookingData.fullName}
+          📧 Email: ${bookingData.email}
+          📱 Phone: ${bookingData.phone}
           
           📅 BOOKING DATES:
-          --------------------
-          • Check-in: ${formattedCheckIn}
-          • Check-out: ${formattedCheckOut}
-          • Duration: ${nights} ${nights === 1 ? "Night" : "Nights"}
+          ────────────────────
+          🏨 Check-in: ${formattedCheckIn} (${checkInDay})
+          🚪 Check-out: ${formattedCheckOut} (${checkOutDay})
+          🌙 Duration: ${nights} ${nights === 1 ? "Night" : "Nights"}
           
           👥 GUEST DETAILS:
-          --------------------
-          • Number of Guests: ${bookingData.guests}
+          ────────────────────
+          👥 Number of Guests: ${bookingData.guests} ${bookingData.guests === 1 ? "Guest" : "Guests"}
           
           💬 SPECIAL REQUESTS:
-          --------------------
-          ${bookingData.specialRequests || "No special requests provided"}
+          ────────────────────
+          💭 ${bookingData.specialRequests || "No special requests provided"}
           
           🏠 PROPERTY DETAILS:
-          --------------------
-          • Property: ${propertyDetails.name}
-          • Location: ${propertyDetails.address}
+          ────────────────────
+          🏠 Property: ${propertyDetails.name}
+          📍 Location: ${propertyDetails.address}
+          ⭐ Rating: ${propertyDetails.rating}/5.0 (${propertyDetails.reviews} reviews)
           
-          ================================
-          END OF BOOKING DETAILS
-          ================================
+          =============================================
+          📞 CONTACT GUEST: ${bookingData.phone} | ${bookingData.email}
+          =============================================
         `,
 
-        // Simple formatted version for email body
+        // Simple formatted version with icons
         simple_format: `
-          New Booking Inquiry Received!
+          🎉 New Booking Inquiry Received! 🎉
           
-          Inquiry ID: ${bookingId}
-          Inquiry Time: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}
+          📋 Inquiry ID: ${bookingId}
+          ⏰ Inquiry Time: ${inquiryDate} ${inquiryTime}
           
-          Guest: ${bookingData.fullName}
-          Email: ${bookingData.email}
-          Phone: ${bookingData.phone}
+          👤 Guest: ${bookingData.fullName}
+          📧 Email: ${bookingData.email}
+          📱 Phone: ${bookingData.phone}
           
-          Dates: ${formattedCheckIn} to ${formattedCheckOut}
-          Duration: ${nights} ${nights === 1 ? "Night" : "Nights"}
-          Guests: ${bookingData.guests}
+          📅 Dates: ${formattedCheckIn} (${checkInDay}) to ${formattedCheckOut} (${checkOutDay})
+          🌙 Duration: ${nights} ${nights === 1 ? "Night" : "Nights"}
+          👥 Guests: ${bookingData.guests} ${bookingData.guests === 1 ? "Guest" : "Guests"}
           
-          Special Requests: ${bookingData.specialRequests || "None"}
+          💭 Special Requests: ${bookingData.specialRequests || "None"}
           
-          Property: ${propertyDetails.name}, ${propertyDetails.address}
+          🏠 Property: ${propertyDetails.name}
+          📍 ${propertyDetails.address}
+          ⭐ ${propertyDetails.rating}/5.0 (${propertyDetails.reviews} reviews)
+          
+          📞 Please contact the guest within 24 hours
         `,
       };
 
       console.log("Sending email with params:", templateParams);
-      console.log("Using EmailJS config:", EMAILJS_CONFIG);
 
       // Send email using EmailJS
       const response = await emailjs.send(
@@ -469,13 +948,12 @@ function BookUs() {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
-                  })}{" "}
-                  -{" "}
+                  })} ({getDayOfWeek(bookingData.checkIn)}) -{" "}
                   {new Date(bookingData.checkOut).toLocaleDateString("en-US", {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
-                  })}
+                  })} ({getDayOfWeek(bookingData.checkOut)})
                   {nights > 0 &&
                     ` (${nights} ${nights === 1 ? "Night" : "Nights"})`}
                 </span>
@@ -757,6 +1235,9 @@ function BookUs() {
                               <span className="text-xl">✨</span>
                               {nights} {nights === 1 ? "Night" : "Nights"}{" "}
                               selected at Racha Homes, Mwebeni
+                              <span className="text-xs text-cyan-300/70 ml-2">
+                                ({getDayOfWeek(bookingData.checkIn)} - {getDayOfWeek(bookingData.checkOut)})
+                              </span>
                             </div>
                           </div>
                         )}
@@ -954,6 +1435,8 @@ function BookUs() {
                     <ul className="space-y-1">
                       <li>• Complete guest information</li>
                       <li>• Booking dates & duration</li>
+                      <li>• Check-in day: {bookingData.checkIn && getDayOfWeek(bookingData.checkIn)}</li>
+                      <li>• Check-out day: {bookingData.checkOut && getDayOfWeek(bookingData.checkOut)}</li>
                       <li>• Number of guests</li>
                       <li>• Special requests</li>
                       <li>• Unique reference number</li>

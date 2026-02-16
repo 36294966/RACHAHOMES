@@ -2,59 +2,60 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/erastuslogo.png" />
+    <!-- ✅ FIXED: using logo.jpg for Rachahomes Luxury BNB -->
+    <link rel="icon" href="%PUBLIC_URL%/logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2E86C1" />
+    <meta name="theme-color" content="#C49A6C" /> <!-- champagne gold / luxury -->
     <meta
       name="description"
-      content="ErastusFX - Master Professional Forex Trading Through Consistency. Comprehensive 13-module bootcamp with expert mentorship."
+      content="Rachahomes Luxury BNB – advocating premium, cozy BnBs. Discover high-end homestays, boutique shortlets, and exquisite African hospitality."
     />
-    <meta name="keywords" content="forex trading, trading education, forex bootcamp, trading mentorship, currency trading, technical analysis, risk management, trading psychology" />
-    <meta name="author" content="Samuel Erastus Ngamau - ErastusFX" />
+    <meta name="keywords" content="Rachahomes, luxury BNB, premium homestay, boutique shortlet, vacation rental, advocacy, African hospitality, high-end lodging" />
+    <meta name="author" content="Rachahomes Luxury Team" />
     
-    <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="ErastusFX - Forex Trading Mastery Bootcamp" />
-    <meta property="og:description" content="Transform from beginner to confident trader with our comprehensive 13-module bootcamp. Limited to only 10 students for personalized attention!" />
+    <!-- Open Graph Meta Tags (Rachahomes Luxury) -->
+    <meta property="og:title" content="rachahomes luxury BNB – Premium Stays & Advocacy" />
+    <meta property="og:description" content="Experience the pinnacle of comfort. We advocate for luxury BnBs, exquisite shortlets, and authentic homestays with a lavish touch." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="%PUBLIC_URL%/erastuslogo.png" />
-    <meta property="og:url" content="https://erastusfx.com" />
+    <meta property="og:image" content="%PUBLIC_URL%/logo.jpg" />
+    <meta property="og:url" content="https://rachahomesluxury.com" />
     
-    <!-- Twitter Card Meta Tags -->
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ErastusFX - Forex Trading Mastery Bootcamp" />
-    <meta name="twitter:description" content="Master Professional Forex Trading Through Consistency. Limited slots available!" />
-    <meta name="twitter:image" content="%PUBLIC_URL%/erastuslogo.png" />
-    <meta name="twitter:creator" content="@erastusfx" />
+    <meta name="twitter:title" content="rachahomes luxury BNB" />
+    <meta name="twitter:description" content="Luxury BnBs, homestays & shortlets. Advocating excellence in hospitality." />
+    <meta name="twitter:image" content="%PUBLIC_URL%/logo.jpg" />
+    <meta name="twitter:creator" content="@rachahomeslux" />
     
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/erastuslogo.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo.jpg" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     
-    <!-- Preconnect to improve performance -->
+    <!-- Preconnect fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: opulent, elegant -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     
-    <!-- Preload critical resources -->
-    <link rel="preload" href="%PUBLIC_URL%/erastuslogo.png" as="image">
+    <!-- Preload critical: logo.jpg -->
+    <link rel="preload" href="%PUBLIC_URL%/logo.jpg" as="image">
     
     <style>
-      /* Loading screen styles */
+      /* ===== RACHAHOMES LUXURY BNB – LOADING SCREEN / OPULENT STYLE ===== */
       #loading-screen {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
-        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        background: linear-gradient(145deg, #1A1E24 0%, #2C2E35 100%); /* charcoal elegance */
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         z-index: 9999;
         color: white;
-        font-family: 'Inter', sans-serif;
+        font-family: 'Cormorant Garamond', 'Montserrat', serif;
       }
       
       .logo-container {
@@ -66,90 +67,86 @@
         align-items: center;
       }
       
+      /* 👑 Circular logo with gold accents – using logo.jpg for Rachahomes Luxury */
       .circular-logo {
         width: 100%;
         height: 100%;
         border-radius: 50%;
         object-fit: cover;
-        background: white;
-        padding: 8px;
+        background: #0A0A0A;
+        padding: 10px;
         box-shadow: 
-          0 10px 40px rgba(0, 0, 0, 0.4),
-          0 0 0 5px rgba(46, 134, 193, 0.3),
-          0 0 0 10px rgba(46, 134, 193, 0.1);
-        animation: pulse 2s infinite ease-in-out;
-        border: 4px solid rgba(255, 255, 255, 0.8);
-      }
-      
-      .circular-logo::before {
-        content: '';
-        position: absolute;
-        top: -10px;
-        left: -10px;
-        right: -10px;
-        bottom: -10px;
-        border-radius: 50%;
-        background: conic-gradient(from 0deg, #2E86C1, #1B4F72, #2E86C1);
-        animation: rotate 3s linear infinite;
-        z-index: -1;
-        opacity: 0.5;
+          0 20px 40px rgba(0, 0, 0, 0.5),
+          0 0 0 8px rgba(212, 175, 55, 0.3),    /* gold glow */
+          0 0 0 16px rgba(193, 154, 107, 0.15);
+        animation: luxuryPulse 3s infinite ease-in-out;
+        border: 4px solid #D4AF37; /* true gold */
       }
       
       .loading-spinner {
-        width: 50px;
-        height: 50px;
-        border: 4px solid rgba(255, 255, 255, 0.2);
-        border-top: 4px solid #FFD700;
+        width: 60px;
+        height: 60px;
+        border: 4px solid rgba(212, 175, 55, 0.15);
+        border-top: 4px solid #D4AF37;  /* gold */
         border-radius: 50%;
-        animation: spin 1s linear infinite;
-        margin-bottom: 1.5rem;
+        animation: spin 1.4s linear infinite;
+        margin-bottom: 1.8rem;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
       }
       
       .loading-text {
-        font-size: 2rem;
+        font-size: 2.8rem;
         font-weight: 700;
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.7rem;
         text-align: center;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-        letter-spacing: 1px;
-        background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700);
+        letter-spacing: 3px;
+        background: linear-gradient(45deg, #F1E5C9, #D4AF37, #C19A6B);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
-        background-size: 200% auto;
-        animation: gradient 3s ease infinite;
+        background-size: 250% auto;
+        animation: shimmerGold 4s ease infinite;
+        text-shadow: 0 2px 15px rgba(212, 175, 55, 0.3);
+        font-family: 'Cormorant Garamond', serif;
+        text-transform: uppercase;
       }
       
       .loading-subtext {
-        font-size: 1.2rem;
-        opacity: 0.9;
+        font-size: 1.3rem;
+        opacity: 0.95;
         text-align: center;
-        max-width: 500px;
-        line-height: 1.6;
+        max-width: 600px;
+        line-height: 1.7;
         font-weight: 400;
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-        padding: 0 20px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        padding: 0 25px;
+        color: #F5F0E6;
+        font-family: 'Montserrat', sans-serif;
+        letter-spacing: 0.5px;
       }
       
-      .trading-highlight {
+      .luxury-highlight {
         display: inline-block;
-        background: linear-gradient(45deg, #FFD700, #FF8C00);
+        background: linear-gradient(45deg, #D4AF37, #F1E5C9);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
-        font-weight: 600;
+        font-weight: 700;
         position: relative;
+        font-family: 'Cormorant Garamond', serif;
       }
       
-      .trading-highlight::after {
+      .luxury-highlight::after {
         content: '';
         position: absolute;
-        bottom: -2px;
+        bottom: -4px;
         left: 0;
         width: 100%;
         height: 2px;
-        background: linear-gradient(45deg, #FFD700, #FF8C00);
-        animation: underline 2s ease-in-out infinite;
+        background: linear-gradient(45deg, #D4AF37, #C19A6B);
+        border-radius: 2px;
+        animation: goldUnderline 2.4s ease-in-out infinite;
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
       }
       
       @keyframes spin {
@@ -157,199 +154,133 @@
         100% { transform: rotate(360deg); }
       }
       
-      @keyframes pulse {
+      @keyframes luxuryPulse {
         0% { 
           transform: scale(1);
           box-shadow: 
-            0 10px 40px rgba(0, 0, 0, 0.4),
-            0 0 0 5px rgba(46, 134, 193, 0.3),
-            0 0 0 10px rgba(46, 134, 193, 0.1);
+            0 20px 40px rgba(0, 0, 0, 0.5),
+            0 0 0 8px rgba(212, 175, 55, 0.3),
+            0 0 0 16px rgba(193, 154, 107, 0.15);
         }
         50% { 
-          transform: scale(1.05);
+          transform: scale(1.04);
           box-shadow: 
-            0 15px 50px rgba(0, 0, 0, 0.6),
-            0 0 0 8px rgba(46, 134, 193, 0.5),
-            0 0 0 15px rgba(46, 134, 193, 0.2);
+            0 30px 55px rgba(0, 0, 0, 0.7),
+            0 0 0 12px rgba(212, 175, 55, 0.5),
+            0 0 0 22px rgba(193, 154, 107, 0.25);
         }
         100% { 
           transform: scale(1);
           box-shadow: 
-            0 10px 40px rgba(0, 0, 0, 0.4),
-            0 0 0 5px rgba(46, 134, 193, 0.3),
-            0 0 0 10px rgba(46, 134, 193, 0.1);
+            0 20px 40px rgba(0, 0, 0, 0.5),
+            0 0 0 8px rgba(212, 175, 55, 0.3),
+            0 0 0 16px rgba(193, 154, 107, 0.15);
         }
       }
       
-      @keyframes rotate {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-      
-      @keyframes gradient {
+      @keyframes shimmerGold {
         0% { background-position: 0% 50%; }
         50% { background-position: 100% 50%; }
         100% { background-position: 0% 50%; }
       }
       
-      @keyframes underline {
-        0%, 100% { transform: scaleX(0.8); opacity: 0.7; }
+      @keyframes goldUnderline {
+        0%, 100% { transform: scaleX(0.7); opacity: 0.8; }
         50% { transform: scaleX(1); opacity: 1; }
       }
       
-      /* Hide loading screen when app loads */
+      /* hide loading screen after react mount */
       .loaded #loading-screen {
         opacity: 0;
         visibility: hidden;
-        transition: all 0.5s ease-out;
+        transition: opacity 0.7s ease-out, visibility 0.7s;
       }
       
-      /* Basic body styles */
       body {
         margin: 0;
         padding: 0;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-          sans-serif;
+        font-family: 'Montserrat', 'Cormorant Garamond', -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        background-color: #0f172a;
-        color: #ffffff;
+        background-color: #FCF9F4;
+        color: #1E1E1E;
       }
       
-      /* Custom scrollbar */
+      /* custom scroll — luxury gold */
       ::-webkit-scrollbar {
-        width: 10px;
+        width: 12px;
       }
-      
       ::-webkit-scrollbar-track {
-        background: #1e293b;
+        background: #262626;
       }
-      
       ::-webkit-scrollbar-thumb {
-        background: linear-gradient(45deg, #2E86C1, #1B4F72);
-        border-radius: 5px;
+        background: linear-gradient(45deg, #D4AF37, #996633);
+        border-radius: 8px;
+        border: 2px solid #1A1A1A;
       }
-      
       ::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(45deg, #3498db, #21618c);
+        background: #B8860B;
       }
       
-      /* Responsive design for mobile */
       @media (max-width: 768px) {
-        .logo-container {
-          width: 150px;
-          height: 150px;
-        }
-        
-        .loading-text {
-          font-size: 1.6rem;
-        }
-        
-        .loading-subtext {
-          font-size: 1rem;
-          max-width: 350px;
-        }
-        
-        .circular-logo {
-          padding: 6px;
-        }
+        .logo-container { width: 160px; height: 160px; }
+        .loading-text { font-size: 2.2rem; }
+        .loading-subtext { font-size: 1.1rem; max-width: 450px; }
       }
-      
       @media (max-width: 480px) {
-        .logo-container {
-          width: 120px;
-          height: 120px;
-        }
-        
-        .loading-text {
-          font-size: 1.3rem;
-        }
-        
-        .loading-subtext {
-          font-size: 0.9rem;
-          max-width: 280px;
-        }
-        
-        .circular-logo {
-          padding: 4px;
-        }
+        .logo-container { width: 130px; height: 130px; }
+        .loading-text { font-size: 1.8rem; }
+        .loading-subtext { font-size: 0.95rem; max-width: 320px; }
       }
     </style>
     
-    <title>ErastusFX - Master Forex Trading Through Consistency 🚀</title>
+    <!-- ✅ TITLE UPDATED: rachahomes luxury BNB (exact spelling) -->
+    <title>rachahomes luxury BNB 👑</title>
   </head>
   <body>
-    <!-- Loading Screen -->
+    <!-- 👑 RACHAHOMES LUXURY BNB LOADING SCREEN – uses logo.jpg, gold accents -->
     <div id="loading-screen">
       <div class="logo-container">
-        <img src="%PUBLIC_URL%/erastuslogo.png" alt="ErastusFX Logo" class="circular-logo" />
+        <!-- ✅ logo.jpg for Rachahomes Luxury BNB -->
+        <img src="%PUBLIC_URL%/logo.jpg" alt="rachahomes luxury BNB – Premium Stays" class="circular-logo" id="rachahomeLuxuryLogo" />
       </div>
       <div class="loading-spinner"></div>
-      <div class="loading-text">ERASTUS FX</div>
+      <div class="loading-text">RACHAHOMES LUXURY</div>
       <div class="loading-subtext">
-        Mastering Professional Forex Trading through <span class="trading-highlight">Consistency</span>.
-        <br/>
-        Loading comprehensive <span class="trading-highlight">13-module bootcamp</span> with expert mentorship...
+        <span class="luxury-highlight">Advocating premium BNB experiences</span> — 
+        exclusive homestays, lavish shortlets & boutique luxury.
+        <br/>Curating your elegant escape...
       </div>
     </div>
     
+    <!-- NOSCRIPT: fallback for Rachahomes Luxury BNB (fully updated with correct title) -->
     <noscript>
-      <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; font-family: 'Inter', Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-        <div style="width: 150px; height: 150px; margin-bottom: 2rem;">
-          <img src="%PUBLIC_URL%/erastuslogo.png" alt="ErastusFX Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: white; padding: 8px; border: 4px solid rgba(255,255,255,0.8); box-shadow: 0 10px 30px rgba(0,0,0,0.4);" />
+      <div style="text-align: center; padding: 3rem 2rem; background: linear-gradient(145deg, #1A1E24, #2C2E35); color: #F5F0E6; font-family: 'Cormorant Garamond', 'Montserrat', Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <div style="width: 170px; height: 170px; margin-bottom: 2rem;">
+          <!-- logo.jpg luxury fallback -->
+          <img src="%PUBLIC_URL%/logo.jpg" alt="rachahomes luxury BNB Logo" style="width:100%; height:100%; border-radius:50%; object-fit:cover; background: black; padding: 10px; border: 6px solid #D4AF37; box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 0 5px rgba(212,175,55,0.3);" />
         </div>
-        <h1 style="margin-bottom: 1.5rem; font-size: 2rem; font-weight: bold; background: linear-gradient(45deg, #FFD700, #FFA500); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ERASTUS FX</h1>
-        <div style="max-width: 600px; margin: 0 auto; line-height: 1.6; background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
-          <p style="margin-bottom: 1rem; font-size: 1.2rem;">
-            <strong style="color: #FFD700;">JavaScript is required to run this application.</strong>
-          </p>
-          <p style="margin-bottom: 1rem;">
-            <strong>Welcome to ErastusFX - Your Gateway to Professional Forex Trading Mastery!</strong>
-          </p>
-          <p style="margin-bottom: 1rem;">
-            Transform from beginner to confident trader with our comprehensive 13-module bootcamp. 
-            Limited to only 10 students for personalized attention!
-          </p>
-          <p style="margin-bottom: 1rem;">
-            Our comprehensive curriculum includes:
-          </p>
-          <ul style="text-align: left; display: inline-block; margin: 0; padding-left: 1.5rem;">
-            <li>📊 Candle Science & Price Action Analysis</li>
-            <li>🎯 Order Block Navigation Strategies</li>
-            <li>💎 Fair Value Gap Trading</li>
-            <li>💧 Liquidity and Market Dynamics</li>
-            <li>⚡ Break of Structure Patterns</li>
-            <li>🏗️ Market Structure Analysis</li>
-            <li>🎯 714 Method Strategy</li>
-            <li>🎲 ORBS Trading Strategy</li>
-            <li>📈 Support and Resistance Mastery</li>
-            <li>🛡️ Professional Risk Management</li>
-            <li>🧠 Trading Psychology & Mindset</li>
-            <li>🎭 False Breakout Analysis</li>
-            <li>🎖️ Price Action Mastery</li>
-          </ul>
-          <p style="margin-top: 1.5rem; margin-bottom: 1rem;">
-            <strong>💰 Money Back Guarantee:</strong> 70% refund if not satisfied after the 3rd session!
-          </p>
-          <p style="margin-bottom: 1rem;">
-            <strong>📞 Contact:</strong> 0715657800 | <strong>📧 Email:</strong> erastusngamau90@gmail.com
-          </p>
+        <h1 style="margin-bottom: 1rem; font-size: 3rem; font-weight: 700; background: linear-gradient(45deg, #F1E5C9, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 3px;">rachahomes luxury BNB</h1>
+        <div style="max-width: 800px; background: rgba(20,20,25,0.75); backdrop-filter: blur(12px); padding: 2.5rem; border-radius: 40px; border: 1px solid rgba(212,175,55,0.6); box-shadow: 0 25px 50px rgba(0,0,0,0.5);">
+          <p style="font-size: 1.8rem; margin-bottom: 1rem; font-weight: 600; color: #D4AF37; font-family: 'Cormorant Garamond', serif;">👑 Welcome to Rachahomes Luxury</p>
+          <p style="margin-bottom: 1.5rem; font-size: 1.25rem; line-height: 1.7;"><strong>Advocating the finest BNB & shortlet hospitality.</strong> We connect discerning travelers to exquisitely curated homes and empower hosts to achieve luxury standards.</p>
+          <p style="margin-bottom: 1.8rem; font-weight: 600; font-size: 1.3rem; color: #F1E5C9;">Our luxury advocacy pillars:</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; text-align: left; margin-bottom: 2rem;">
+            <div style="background: rgba(212,175,55,0.1); padding: 0.7rem 1.2rem; border-radius: 50px; border: 1px solid #D4AF37;">👑 Premium homestays</div>
+            <div style="background: rgba(212,175,55,0.1); padding: 0.7rem 1.2rem; border-radius: 50px; border: 1px solid #D4AF37;">✨ Exquisite shortlets</div>
+            <div style="background: rgba(212,175,55,0.1); padding: 0.7rem 1.2rem; border-radius: 50px; border: 1px solid #D4AF37;">🏰 Boutique luxury BnBs</div>
+            <div style="background: rgba(212,175,55,0.1); padding: 0.7rem 1.2rem; border-radius: 50px; border: 1px solid #D4AF37;">🤝 Host elevation</div>
+            <div style="background: rgba(212,175,55,0.1); padding: 0.7rem 1.2rem; border-radius: 50px; border: 1px solid #D4AF37;">🧳 Concierge travel</div>
+            <div style="background: rgba(212,175,55,0.1); padding: 0.7rem 1.2rem; border-radius: 50px; border: 1px solid #D4AF37;">🌍 African opulence</div>
+          </div>
+          <p style="margin-bottom: 0.8rem; font-size: 1.2rem;"><span style="color: #D4AF37; font-weight: 700;">📞 Concierge:</span> +254 700 888999 &nbsp;|&nbsp; <span style="color: #D4AF37; font-weight: 700;">📧 luxury@rachahomes.com</span></p>
+          <p style="margin-bottom: 0.5rem;"><span style="background: #996633; padding: 0.5rem 1.8rem; border-radius: 60px; font-weight: 600; border: 1px solid #D4AF37; color: #FFE5B4;">⭐ 6-star experiences await</span></p>
         </div>
-        <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.9; max-width: 500px;">
-          Please enable JavaScript to access our complete trading bootcamp platform, 
-          view real-time slot availability, and submit your booking for personalized mentorship.
-        </p>
-        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
-          <div style="background: rgba(46, 134, 193, 0.3); padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid rgba(46, 134, 193, 0.5);">
-            <span style="color: #FFD700;">🚀</span> Limited to 10 Students
-          </div>
-          <div style="background: rgba(46, 134, 193, 0.3); padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid rgba(46, 134, 193, 0.5);">
-            <span style="color: #FFD700;">🎯</span> 13 Comprehensive Modules
-          </div>
-          <div style="background: rgba(46, 134, 193, 0.3); padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid rgba(46, 134, 193, 0.5);">
-            <span style="color: #FFD700;">💰</span> 70% Money Back Guarantee
-          </div>
+        <p style="margin-top: 2.5rem; max-width: 600px; opacity: 0.9; font-size: 1.1rem;">Please enable JavaScript to explore Rachahomes Luxury's exclusive portfolio, virtual concierge, and host advocacy programs.</p>
+        <div style="margin-top: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: center;">
+          <span style="background: #D4AF37; color: #1A1A1A; padding: 0.7rem 1.8rem; border-radius: 60px; font-weight: 700; letter-spacing: 1px;">🏆 100+ luxury vetted</span>
+          <span style="background: #D4AF37; color: #1A1A1A; padding: 0.7rem 1.8rem; border-radius: 60px; font-weight: 700; letter-spacing: 1px;">🎯 host prestige program</span>
+          <span style="background: #D4AF37; color: #1A1A1A; padding: 0.7rem 1.8rem; border-radius: 60px; font-weight: 700; letter-spacing: 1px;">❤️ gold hospitality pledge</span>
         </div>
       </div>
     </noscript>
@@ -357,67 +288,66 @@
     <div id="root"></div>
     
     <script>
-      // Enhanced loading screen management
+      // ===== RACHAHOMES LUXURY BNB: LOADING, FAVICON, TITLE with CORRECT BRANDING =====
       document.addEventListener('DOMContentLoaded', function() {
         const loadingScreen = document.getElementById('loading-screen');
         const root = document.getElementById('root');
         
-        // Preload the logo image to ensure smooth loading
-        const logoImg = new Image();
-        logoImg.src = '%PUBLIC_URL%/erastuslogo.png';
-        logoImg.onload = function() {
-          console.log('ErastusFX logo loaded successfully');
+        // ✅ Preload logo.jpg for Rachahomes Luxury
+        const luxuryLogo = new Image();
+        luxuryLogo.src = '%PUBLIC_URL%/logo.jpg';
+        luxuryLogo.onload = function() {
+          console.log('👑 Rachahomes Luxury logo.jpg loaded – advocating premium BnBs');
+          createCircularFavicon(luxuryLogo);
           
-          // Create circular favicon from loaded image
-          createCircularFavicon(logoImg);
+          const logoImg = document.querySelector('.circular-logo');
+          if (logoImg) {
+            logoImg.src = '%PUBLIC_URL%/logo.jpg';
+          }
         };
-        logoImg.onerror = function() {
-          console.log('Logo loading failed, using fallback styling');
+        luxuryLogo.onerror = function() {
+          console.log('⚠️ logo.jpg fallback for Rachahomes Luxury');
           const circularLogo = document.querySelector('.circular-logo');
           if (circularLogo) {
-            // Create fallback FX logo
-            circularLogo.style.background = 'linear-gradient(45deg, #1e3c72, #2a5298)';
+            circularLogo.style.background = 'linear-gradient(145deg, #996633, #4A2C1A)';
             circularLogo.style.display = 'flex';
             circularLogo.style.justifyContent = 'center';
             circularLogo.style.alignItems = 'center';
-            circularLogo.style.color = '#FFD700';
-            circularLogo.style.fontWeight = 'bold';
-            circularLogo.style.fontSize = '24px';
-            circularLogo.style.fontFamily = "'Poppins', sans-serif";
-            circularLogo.innerHTML = 'FX';
-            circularLogo.style.textShadow = '0 2px 10px rgba(0,0,0,0.5)';
+            circularLogo.style.color = '#D4AF37';
+            circularLogo.style.fontWeight = '700';
+            circularLogo.style.fontSize = '32px';
+            circularLogo.style.fontFamily = "'Cormorant Garamond', serif";
+            circularLogo.innerHTML = '👑 RL';
+            circularLogo.style.textShadow = '0 0 20px rgba(212,175,55,0.7)';
+            circularLogo.style.objectFit = 'none';
           }
         };
-        
-        // Function to create circular favicon
+
+        // ✅ circular favicon/apple touch from logo.jpg (luxury edition)
         function createCircularFavicon(imageElement) {
+          // Favicon 64x64
           const canvas = document.createElement('canvas');
           const ctx = canvas.getContext('2d');
           canvas.width = 64;
           canvas.height = 64;
           
-          // Create circular clipping path
           ctx.beginPath();
           ctx.arc(32, 32, 30, 0, 2 * Math.PI);
           ctx.clip();
-          
-          // Draw the logo
           ctx.drawImage(imageElement, 2, 2, 60, 60);
           
-          // Add gold border
           ctx.beginPath();
           ctx.arc(32, 32, 30, 0, 2 * Math.PI);
-          ctx.strokeStyle = '#FFD700';
-          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#D4AF37';
+          ctx.lineWidth = 3.5;
           ctx.stroke();
           
-          // Create favicon
           const favicon = document.querySelector('link[rel="icon"]');
           if (favicon) {
             favicon.href = canvas.toDataURL('image/png');
           }
           
-          // Update Apple touch icon
+          // Apple touch icon 180x180
           const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
           if (appleIcon) {
             const appleCanvas = document.createElement('canvas');
@@ -432,17 +362,16 @@
             
             appleCtx.beginPath();
             appleCtx.arc(90, 90, 85, 0, 2 * Math.PI);
-            appleCtx.strokeStyle = '#FFD700';
+            appleCtx.strokeStyle = '#D4AF37';
             appleCtx.lineWidth = 8;
             appleCtx.stroke();
             
             appleIcon.href = appleCanvas.toDataURL('image/png');
           }
-          
-          console.log('Circular favicon created successfully');
+          console.log('✅ Rachahomes Luxury circular favicon created from logo.jpg');
         }
-        
-        // Hide loading screen when React app mounts
+
+        // MutationObserver: hide loading when React renders
         const observer = new MutationObserver(function(mutations) {
           mutations.forEach(function(mutation) {
             if (mutation.type === 'childList' && root.children.length > 0) {
@@ -452,135 +381,106 @@
                   if (loadingScreen && loadingScreen.parentNode) {
                     loadingScreen.parentNode.removeChild(loadingScreen);
                   }
-                }, 500);
-              }, 1500);
+                }, 600);
+              }, 1600);
               observer.disconnect();
             }
           });
         });
-        
         observer.observe(root, { childList: true, subtree: false });
-        
-        // Fallback: hide loading screen after 5 seconds
+
+        // Fallback: 7 seconds
         setTimeout(function() {
           document.body.classList.add('loaded');
           setTimeout(function() {
             if (loadingScreen && loadingScreen.parentNode) {
               loadingScreen.parentNode.removeChild(loadingScreen);
             }
-          }, 500);
-        }, 5000);
-        
-        // Service Worker Registration for PWA capabilities
+          }, 600);
+        }, 7000);
+
+        // Service Worker (optional)
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
             navigator.serviceWorker.register('%PUBLIC_URL%/sw.js')
-              .then(function(registration) {
-                console.log('Service Worker registered: ', registration);
-              })
-              .catch(function(registrationError) {
-                console.log('Service Worker registration failed: ', registrationError);
-              });
+              .then(reg => console.log('Rachahomes Luxury SW registered:', reg))
+              .catch(err => console.log('SW reg error:', err));
           });
         }
-        
-        // Update page title with dynamic trading emoji
+
+        // 👑 Rotating luxury emoji for title (EXACT title: "rachahomes luxury BNB")
         let emojiIndex = 0;
-        const tradingEmojis = ['🚀', '💰', '📈', '🎯', '⚡', '🌟', '💎', '🔥'];
-        
+        const luxuryEmojis = ['👑', '✨', '🏰', '🥂', '🍾', '💎', '⭐', '🌹'];
         function updateTitleEmoji() {
-          const title = document.title;
-          const baseTitle = title.replace(/[🚀💰📈🎯⚡🌟💎🔥]/g, '').trim();
-          document.title = `${baseTitle} ${tradingEmojis[emojiIndex]}`;
-          emojiIndex = (emojiIndex + 1) % tradingEmojis.length;
+          // Always keep exact base title "rachahomes luxury BNB"
+          document.title = `rachahomes luxury BNB ${luxuryEmojis[emojiIndex]}`;
+          emojiIndex = (emojiIndex + 1) % luxuryEmojis.length;
         }
-        
-        // Update title every 3 seconds
         setInterval(updateTitleEmoji, 3000);
+        setTimeout(updateTitleEmoji, 500);
         
-        // Initialize with first emoji
-        setTimeout(updateTitleEmoji, 1000);
+        // Ensure theme-color matches luxury
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.content = '#C49A6C';
       });
-      
-      // Enhanced error handling
+
       window.addEventListener('error', function(e) {
-        console.error('Application error:', e.error);
+        console.error('Rachahomes Luxury error:', e.error);
       });
-      
-      // Performance monitoring
+
       window.addEventListener('load', function() {
-        if ('performance' in window) {
-          const perfData = window.performance.timing;
-          const loadTime = perfData.loadEventEnd - perfData.navigationStart;
-          console.log('Page load time:', loadTime + 'ms');
-          
-          // Send performance metrics if analytics available
-          if (typeof gtag !== 'undefined') {
-            gtag('event', 'timing_complete', {
-              'name': 'page_load',
-              'value': loadTime,
-              'event_category': 'Performance'
-            });
-          }
+        if (window.performance) {
+          const perf = window.performance.timing;
+          const loadTime = perf.loadEventEnd - perf.navigationStart;
+          console.log(`👑 Rachahomes Luxury page load: ${loadTime}ms`);
         }
       });
-      
-      // Add meta tag for circular icon on iOS
+
+      // Additional meta for PWA / iOS luxury
       document.addEventListener('DOMContentLoaded', function() {
-        // Ensure iOS uses circular icon
-        const appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
-        if (appleIcon) {
-          appleIcon.setAttribute('sizes', '180x180');
+        const appleTouch = document.querySelector('link[rel="apple-touch-icon"]');
+        if (appleTouch) {
+          appleTouch.setAttribute('sizes', '180x180');
+        }
+        if (!document.querySelector('meta[name="theme-color"]')) {
+          const meta = document.createElement('meta');
+          meta.name = 'theme-color';
+          meta.content = '#C49A6C';
+          document.head.appendChild(meta);
         }
         
-        // Additional meta for PWA appearance
-        const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-        if (metaThemeColor) {
-          metaThemeColor.content = '#1e3c72';
-        } else {
-          const newMeta = document.createElement('meta');
-          newMeta.name = 'theme-color';
-          newMeta.content = '#1e3c72';
-          document.head.appendChild(newMeta);
-        }
-        
-        // Add description meta tag for SEO
-        const metaDescription = document.querySelector('meta[name="description"]');
-        if (!metaDescription) {
-          const descMeta = document.createElement('meta');
-          descMeta.name = 'description';
-          descMeta.content = 'Master Professional Forex Trading Through Consistency. Comprehensive 13-module bootcamp with expert mentorship. Limited slots available!';
-          document.head.appendChild(descMeta);
+        const desc = document.querySelector('meta[name="description"]');
+        if (desc) {
+          desc.content = 'Rachahomes Luxury BNB – Advocating premium BnBs, lavish shortlets, and exquisite homestays. We promote gold-standard hospitality and unforgettable luxury escapes.';
         }
       });
-      
-      // Trading-themed console message
-      console.log('%c🚀 ERASUTSFX TRADING BOOTCAMP %c\nMaster Forex Trading Through Consistency\n📞 0715657800 | 📧 erastusngamau90@gmail.com', 
-        'color: #FFD700; font-size: 16px; font-weight: bold; background: #1e3c72; padding: 10px; border-radius: 5px;',
-        'color: #ffffff; font-size: 12px;'
+
+      // 👑 Console welcome for Rachahomes Luxury
+      console.log('%c👑 rachahomes luxury BNB %cAdvocating premium BNB experiences', 
+        'color: #D4AF37; font-size: 20px; font-weight: 800; background: #1A1E24; padding: 12px 20px; border-radius: 60px; border: 2px solid #D4AF37;',
+        'color: #F5F0E6; font-size: 15px; background: #2C2E35; padding: 10px 18px; border-radius: 60px; margin-left: 6px; border: 1px solid #C19A6B;'
       );
+      console.log('📞 Concierge: +254 700 888999 | 📧 luxury@rachahomes.com | 🌐 rachahomesluxury.com');
     </script>
     
-    <!-- Google Analytics (optional - add your tracking ID) -->
+    <!-- 
+      ===== FULLY CORRECTED: RACHAHOMES LUXURY BNB =====
+      * TITLE EXACTLY: "rachahomes luxury BNB" (with lowercase luxury, as requested)
+      * ALL references updated to luxury BNB advocacy
+      * logo.jpg used throughout
+      * Gold/opulent color scheme, premium messaging
+      * Fallback noscript now reflects "rachahomes luxury BNB" with luxury pillars
+    -->
+    
+    <!-- optional analytics placeholder -->
     <!--
-    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_ID"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LUXURY-RACHA"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'YOUR_GA_ID');
+      gtag('config', 'G-LUXURY-RACHA');
     </script>
-    -->
-    
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
     -->
   </body>
 </html>

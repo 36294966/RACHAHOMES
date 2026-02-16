@@ -71,7 +71,7 @@ function ContactUs() {
             <div>
               <p className="text-lg sm:text-xl font-bold">Email Address</p>
               <p className="text-sm sm:text-lg text-blue-100">
-                erastusngamau90@gmail.com
+                rachahomes@gmail.com
               </p>
             </div>
           </a>
@@ -83,7 +83,7 @@ function ContactUs() {
             </div>
             <div>
               <p className="text-lg sm:text-xl font-bold">Location</p>
-              <p className="text-sm sm:text-lg text-blue-100">Nairobi, Kenya</p>
+              <p className="text-sm sm:text-lg text-blue-100">Mombasa,Kenya</p>
             </div>
           </div>
 
