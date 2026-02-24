@@ -495,7 +495,7 @@ function Footer() {
               </div>
             </div>
 
-            {/* Copyright - UPDATED with multi-color blinking effect */}
+            {/* Copyright - FIXED: Powered by text now stays in one position with color-changing animation */}
             <div className="text-gray-500 text-[10px] sm:text-xs md:text-sm">
               <p className="mb-1 sm:mb-2">© 2026, RACHA HOMES — <span className="powered-by-text">Powered by Dr Erastus Coding Co-oporation</span></p>
               <p className="text-gray-1200 text-[16px] sm:text-[10px] md:text-xs">Where Swahili Hospitality Meets Royal Treatment</p>
@@ -615,128 +615,55 @@ function Footer() {
             }
           }
 
-          /* Enhanced animation for powered by text - blinking with multiple colors and extended effects */
-          @keyframes multiColorBlink {
+          /* FIXED: Color-changing animation without position adjustments */
+          @keyframes colorChange {
             0% {
-              opacity: 0.7;
-              transform: scale(1);
               color: #FFD700;
-              text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
-              background: linear-gradient(45deg, #FFD700, #FFA500);
-              -webkit-background-clip: text;
-              background-clip: text;
+              text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
             }
-            12% {
-              opacity: 1;
-              transform: scale(1.1);
+            16% {
               color: #FF6B6B;
-              text-shadow: 0 0 15px rgba(255, 107, 107, 0.8);
-              background: linear-gradient(45deg, #FF6B6B, #FF8E53);
-              -webkit-background-clip: text;
-              background-clip: text;
+              text-shadow: 0 0 10px rgba(255, 107, 107, 0.4);
             }
-            25% {
-              opacity: 0.8;
-              transform: scale(1.2);
+            32% {
               color: #4ECDC4;
-              text-shadow: 0 0 20px rgba(78, 205, 196, 0.9);
-              background: linear-gradient(45deg, #4ECDC4, #45B7D1);
-              -webkit-background-clip: text;
-              background-clip: text;
+              text-shadow: 0 0 15px rgba(78, 205, 196, 0.4);
             }
-            37% {
-              opacity: 1;
-              transform: scale(1.15);
+            48% {
               color: #A8E6CF;
-              text-shadow: 0 0 25px rgba(168, 230, 207, 1);
-              background: linear-gradient(45deg, #A8E6CF, #D4A5A5);
-              -webkit-background-clip: text;
-              background-clip: text;
+              text-shadow: 0 0 15px rgba(168, 230, 207, 0.4);
             }
-            50% {
-              opacity: 0.6;
-              transform: scale(1.25);
+            64% {
               color: #FF9AA2;
-              text-shadow: 0 0 30px rgba(255, 154, 162, 1);
-              background: linear-gradient(45deg, #FF9AA2, #FFB7B2);
-              -webkit-background-clip: text;
-              background-clip: text;
+              text-shadow: 0 0 15px rgba(255, 154, 162, 0.4);
             }
-            62% {
-              opacity: 1;
-              transform: scale(1.2);
+            80% {
               color: #B5EAD7;
-              text-shadow: 0 0 25px rgba(181, 234, 215, 0.9);
-              background: linear-gradient(45deg, #B5EAD7, #C7CEEA);
-              -webkit-background-clip: text;
-              background-clip: text;
-            }
-            75% {
-              opacity: 0.9;
-              transform: scale(1.3);
-              color: #FFDAC1;
-              text-shadow: 0 0 35px rgba(255, 218, 193, 1);
-              background: linear-gradient(45deg, #FFDAC1, #E2F0CB);
-              -webkit-background-clip: text;
-              background-clip: text;
-            }
-            87% {
-              opacity: 1;
-              transform: scale(1.15);
-              color: #FDCFE8;
-              text-shadow: 0 0 20px rgba(253, 207, 232, 0.8);
-              background: linear-gradient(45deg, #FDCFE8, #FEC8D8);
-              -webkit-background-clip: text;
-              background-clip: text;
+              text-shadow: 0 0 15px rgba(181, 234, 215, 0.4);
             }
             100% {
-              opacity: 0.7;
-              transform: scale(1);
               color: #FFD700;
-              text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
-              background: linear-gradient(45deg, #FFD700, #FFA500);
-              -webkit-background-clip: text;
-              background-clip: text;
+              text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
             }
           }
 
           .powered-by-text {
             display: inline-block;
-            animation: multiColorBlink 3.5s ease-in-out infinite;
+            animation: colorChange 3s ease-in-out infinite;
             font-weight: bold;
             letter-spacing: 0.5px;
-            background: linear-gradient(45deg, #FFD700, #FFA500);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            position: relative;
-            padding: 0 2px;
+            /* FIXED: Removed any transform or position-changing properties */
+            transform: none !important;
+            transition: none !important;
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            background-clip: unset !important;
+            color: #FFD700; /* Fallback color */
           }
 
+          /* FIXED: Removed the ::after pseudo-element that was causing position shifts */
           .powered-by-text::after {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: inherit;
-            filter: blur(8px);
-            opacity: 0.3;
-            z-index: -1;
-            border-radius: 4px;
-            animation: glowPulse 3.5s ease-in-out infinite;
-          }
-
-          @keyframes glowPulse {
-            0%, 100% {
-              opacity: 0.2;
-              filter: blur(4px);
-            }
-            50% {
-              opacity: 0.6;
-              filter: blur(12px);
-            }
+            display: none !important;
           }
 
           .animate-fadeIn {

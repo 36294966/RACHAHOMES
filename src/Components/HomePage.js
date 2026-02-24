@@ -345,24 +345,33 @@ const HomePage = () => {
         <div className="absolute top-10 right-1/3 w-12 h-12 bg-gradient-to-r from-orange-300/15 to-transparent rounded-full animate-ping-slow delay-1200"></div>
       </div>
 
-      {/* Enhanced Floating Action Buttons */}
-      <div className="fixed right-6 bottom-6 z-50 flex flex-col gap-3 animate-slideInRight">
+      {/* Clean WhatsApp icon without animation or background effects - UPDATED */}
+      <div className="fixed right-6 bottom-6 z-50 animate-slideInRight">
         <a 
-          href="tel:+254727484317"
-          className="bg-gradient-to-r from-amber-500 to-amber-600 text-white p-4 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 hover:scale-110 flex items-center justify-center group relative"
+          href="https://wa.me/254727484317?text=Hello%20Racha%20BnBs%2C%20I'm%20interested%20in%20booking%20a%20stay%20at%20your%20beachfront%20property.%20Could%20you%20provide%20more%20information%20about%20availability%20and%20pricing%3F"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-green-500 text-white p-3.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 flex items-center justify-center group"
+          aria-label="Chat on WhatsApp"
         >
-          <Phone className="w-7 h-7" />
-          <div className="absolute -top-12 right-0 bg-amber-600 text-white px-3 py-2 rounded-lg text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-            Call Now
+          <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            width="24" 
+            height="24" 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            strokeWidth="2" 
+            strokeLinecap="round" 
+            strokeLinejoin="round" 
+            className="w-6 h-6"
+          >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <div className="absolute -top-12 right-0 bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-lg">
+            Chat on WhatsApp
           </div>
         </a>
-        
-        <button className="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-4 rounded-full shadow-2xl hover:shadow-3xl transition-all duration-300 hover:scale-110 flex items-center justify-center group relative">
-          <Globe className="w-7 h-7" />
-          <div className="absolute -top-12 right-0 bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-            Visit Website
-          </div>
-        </button>
       </div>
 
       {/* Main Content */}
@@ -386,7 +395,6 @@ const HomePage = () => {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     style={{ maxHeight: '100%', objectFit: 'cover' }}
                   />
-                  {/* REMOVED: The dark overlay that was hiding images */}
                 </div>
               ))}
             </div>
@@ -478,20 +486,6 @@ const HomePage = () => {
                 </div>
               </div>
             </div>
-            
-            {/* REMOVED: The large overlay card that was blocking the images */}
-            {/* <div className="absolute top-8 md:top-1/3 left-1/2 -translate-x-1/2 text-center px-2 md:px-4 w-full">
-              <div className="bg-gradient-to-r from-black/70 to-black/50 backdrop-blur-xl px-4 md:px-8 py-3 md:py-6 rounded-2xl md:rounded-3xl inline-block w-[95%] md:max-w-[90%] border border-white/20 shadow-2xl animate-fadeInUp">
-                <h1 className="text-lg md:text-5xl lg:text-6xl font-bold text-white mb-2 md:mb-3 leading-tight bg-gradient-to-r from-amber-300 to-white bg-clip-text text-transparent">
-                  Racha BnBs Luxury Retreat
-                </h1>
-                <p className="text-white/90 text-xs md:text-xl font-light mb-2 md:mb-4">Where Swahili Hospitality Meets Royal Treatment</p>
-                <div className="flex items-center justify-center gap-1 md:gap-3 text-amber-300">
-                  <Bed className="w-3 h-3 md:w-5 md:h-5 animate-bounce-slow" />
-                  <span className="text-[10px] md:text-sm">Premium Accommodation • Beachfront • All-Inclusive</span>
-                </div>
-              </div>
-            </div> */}
           </div>
         </div>
 
